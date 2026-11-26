@@ -4,7 +4,7 @@ import { TooltipProvider } from "reka-ui";
 
 const { t } = useI18n();
 const { isLoading, complete } = useLoading();
-const { isOpen } = useMenu();
+const { reelOpen, blockingOverlayOpen } = useOverlayState();
 const { pageCovered } = usePageTransition();
 const isFinePointer = useMediaQuery("(hover: hover) and (pointer: fine)");
 const reduced = usePreferredReducedMotion();
@@ -26,9 +26,9 @@ onMounted(() => complete("shell"));
 <template>
     <TooltipProvider :delay-duration="250">
         <NuxtRouteAnnouncer />
-        <SiteHeader :blocked="entryPending || pageCovered" />
+        <SiteHeader :blocked="entryPending || pageCovered || reelOpen" />
         <div
-            :inert="isOpen || entryPending || pageCovered || undefined"
+            :inert="blockingOverlayOpen || entryPending || pageCovered || undefined"
             :aria-busy="entryPending || undefined"
         >
             <a
@@ -48,7 +48,7 @@ onMounted(() => complete("shell"));
         />
         <ClientOnly>
             <AnimatedNoise />
-            <CustomCursor v-if="isFinePointer && reduced !== 'reduce'" />
+            <CustomCursor v-if="isFinePointer && reduced !== 'reduce' && !reelOpen" />
         </ClientOnly>
         <LoadingView v-if="isLoading" />
     </TooltipProvider>

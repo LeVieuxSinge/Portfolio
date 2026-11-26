@@ -1,7 +1,10 @@
 @import "tailwindcss";
 
+/* Profile swatch utilities are declared in shared data outside Nuxt's app source. */
+@source "../../../shared/data/site.ts";
+
 /* Semantic design tokens: Paper is the dark background and Ink is the light foreground. Compact layouts end at 700px. */
-@theme {
+@theme static {
     --color-paper: #111211;
     --color-surface: #191a19;
     --color-ink: #eeeee7;
@@ -154,6 +157,10 @@
 }
 @utility z-custom-cursor {
     z-index: 65;
+}
+/* Media dialogs cover the shared header, noise, and custom cursor while native controls own interaction. */
+@utility z-media-overlay {
+    z-index: 75;
 }
 
 @layer components {

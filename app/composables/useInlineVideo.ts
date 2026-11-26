@@ -18,7 +18,7 @@ type PlaybackState = "idle" | "playing" | "paused" | "blocked" | "failed";
 export function useInlineVideo(video: Ref<HTMLVideoElement | null>, surface: Ref<HTMLElement | null>) {
     const visibility = useDocumentVisibility();
     const reduced = usePreferredReducedMotion();
-    const { isOpen } = useMenu();
+    const { blockingOverlayOpen } = useOverlayState();
 
     // Visibility and user intent are independent: leaving the viewport is not a manual pause.
     const visible = shallowRef(false);
@@ -31,7 +31,7 @@ export function useInlineVideo(video: Ref<HTMLVideoElement | null>, surface: Ref
     // Derived flags are read-only outside this owner; templates never mutate playback state.
     const playing = computed(() => state.value === "playing");
     const failed = computed(() => state.value === "failed");
-    const canAutoplay = computed(() => visible.value && visibility.value === "visible" && !isOpen.value && !manuallyPaused.value && (activated.value || (reduced.value !== "reduce" && !saveData.value)));
+    const canAutoplay = computed(() => visible.value && visibility.value === "visible" && !blockingOverlayOpen.value && !manuallyPaused.value && (activated.value || (reduced.value !== "reduce" && !saveData.value)));
 
     // A generation rejects stale play() failures after retry, pause, or unmount.
     let request = 0;

@@ -7,7 +7,7 @@ export const capabilityStacks: readonly {
     /** Proper tool names, preserved without translating product branding. */
     tools: readonly string[];
 }[] = [
-    { profile: "frontend", tools: ["Nuxt", "Vue", "Tailwind CSS", "TypeScript", "Three.js", "Node.js"] },
+    { profile: "frontend", tools: ["Vue (Nuxt)", "Tailwind CSS", "Three.js (WebGL / WebGPU)", "Node.js"] },
     { profile: "uiux", tools: ["Figma", "Adobe XD", "Miro", "Adobe Photoshop", "Adobe Illustrator"] },
     { profile: "art", tools: ["Blender", "Unreal Engine", "Substance Painter", "Houdini"] },
     { profile: "programming", tools: ["TypeScript", "C++", "Python", "PowerShell"] },

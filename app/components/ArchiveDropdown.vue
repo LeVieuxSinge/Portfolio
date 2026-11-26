@@ -45,7 +45,7 @@ function select(value: unknown) {
             <span class="shrink-0 text-muted">{{ label }}</span>
             <span class="min-w-0 flex-1">{{ selected }}</span>
             <Icon
-                name="material-symbols:keyboard-arrow-down-rounded"
+                name="material-symbols:keyboard-arrow-down"
                 class="size-4 shrink-0 transition-transform duration-300"
                 :class="{ 'rotate-180': open }"
                 aria-hidden="true"

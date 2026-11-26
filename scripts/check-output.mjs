@@ -4,6 +4,7 @@ import path from "node:path";
 import { contentRoutes, projects } from "../shared/data/projects.ts";
 import { site } from "../shared/data/site.ts";
 import { nextSelectedProject, projectPath } from "../shared/utils/catalog.ts";
+import { archiveReel } from "../shared/data/reel.ts";
 
 /** Decode the escaped text/attribute forms emitted by Vue SSR without executing generated markup. */
 function decode(value) {
@@ -45,6 +46,11 @@ for (const route of contentRoutes) {
         }
     }
     if (route === "/" || route === "/fr") assert.ok(!html.includes("components.scroll"));
+    if (route === "/archive" || route === "/fr/archive") {
+        assert.match(html, /data-reel-trigger/, `Missing rendered reel action: ${route}`);
+        assert.ok(html.includes(route.startsWith("/fr") ? "Voir la bande démo 2020" : "Watch the 2020 reel"));
+        assert.ok(!html.includes(archiveReel.src) && !/<video\b/.test(html), `Reel must not preload before opening: ${route}`);
+    }
     const slug = route.split("/project/")[1];
     if (slug) {
         const project = projects.find(item => item.slug === slug);
@@ -73,6 +79,8 @@ for (const route of ["projects", "fr/projects"]) {
 }
 
 const sitemap = readFileSync(path.join(output, "sitemap.xml"), "utf8");
+
+assert.ok(existsSync(path.join(output, archiveReel.src)), "Missing retained reel in generated output");
 
 assert.equal((sitemap.match(/<loc>/g) || []).length, 40);
 assert.equal(readFileSync(path.join(output, "CNAME"), "utf8").trim(), "xavierchampoux.com");

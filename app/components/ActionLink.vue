@@ -23,7 +23,7 @@ withDefaults(defineProps<{
     >
         <span class="min-w-0 [overflow-wrap:anywhere]"><slot /></span>
         <Icon
-            name="material-symbols:arrow-outward-rounded"
+            name="material-symbols:arrow-outward"
             aria-hidden="true"
             class="shrink-0"
             :class="size === 'small' ? 'size-[17px]' : 'size-6'"

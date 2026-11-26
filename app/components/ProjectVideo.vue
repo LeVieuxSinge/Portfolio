@@ -51,7 +51,7 @@ const label = computed(() => `${t(playing.value ? "components.media.pause" : "co
                 class="pointer-events-none absolute top-1/2 left-1/2 flex -translate-1/2 items-center gap-2.5 rounded bg-paper px-[18px] py-3 text-[13px]"
             >
                 <Icon
-                    name="material-symbols:play-arrow-outline-rounded"
+                    name="material-symbols:play-arrow-outline"
                     class="size-5"
                 />{{ t('components.media.play') }}
             </span>

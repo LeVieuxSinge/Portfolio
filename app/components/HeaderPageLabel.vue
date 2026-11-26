@@ -5,7 +5,7 @@ import { localizedPageKey } from "#shared/utils/navigation";
 
 const route = useRoute();
 const { t } = useI18n();
-const { isOpen } = useMenu();
+const { blockingOverlayOpen } = useOverlayState();
 const { isNavigating } = usePageTransition();
 const { y, introEnd } = useDocumentScroll();
 
@@ -23,11 +23,11 @@ const currentPage = computed(() => {
 const displayedPage = shallowRef(currentPage.value);
 
 // Keep the outgoing label frozen until the covered page handoff has finished.
-watch([currentPage, isNavigating, isOpen], ([text, navigating, menuOpen]) => {
-    if (!navigating && !menuOpen) displayedPage.value = text;
+watch([currentPage, isNavigating, blockingOverlayOpen], ([text, navigating, overlayOpen]) => {
+    if (!navigating && !overlayOpen) displayedPage.value = text;
 });
 
-const showPage = computed(() => !!displayedPage.value && introEnd.value > 0 && y.value >= introEnd.value - 2 && !isOpen.value && !isNavigating.value);
+const showPage = computed(() => !!displayedPage.value && introEnd.value > 0 && y.value >= introEnd.value - 2 && !blockingOverlayOpen.value && !isNavigating.value);
 </script>
 
 <template>

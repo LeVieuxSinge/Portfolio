@@ -37,7 +37,7 @@ const { progress, owned, history } = useLoadingPresentation({ panel, number, for
                     :style="{ opacity: 1 - index * 0.2 }"
                 >
                     <Icon
-                        name="console:chevron-right"
+                        name="material-symbols:chevron-right"
                         class="mt-0.5 size-3 shrink-0 md:size-3.5"
                     />
                     <span>{{ t(`loading.messages.${message}`) }}</span>

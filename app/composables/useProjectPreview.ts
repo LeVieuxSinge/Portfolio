@@ -12,6 +12,7 @@ export function useProjectPreview(projects: () => readonly Project[], root: Ref<
     const pointer = useMediaQuery("(hover: hover) and (pointer: fine)");
     const desktop = useMediaQuery("(min-width: 701px)");
     const reduced = usePreferredReducedMotion();
+    const { blockingOverlayOpen } = useOverlayState();
 
     const project = shallowRef<Project | null>(null);
 
@@ -38,7 +39,7 @@ export function useProjectPreview(projects: () => readonly Project[], root: Ref<
      * Select a mouse-hovered desktop project; reduced motion keeps the first placement stationary until the project changes.
      */
     function show(item: Project, event: PointerEvent) {
-        if (!desktop.value || !pointer.value || event.pointerType !== "mouse")
+        if (blockingOverlayOpen.value || !desktop.value || !pointer.value || event.pointerType !== "mouse")
             return;
         if (reduced.value === "reduce" && project.value?.slug === item.slug)
             return;
@@ -56,7 +57,7 @@ export function useProjectPreview(projects: () => readonly Project[], root: Ref<
     function focus(item: Project, event: FocusEvent) {
         const row = event.currentTarget as HTMLElement;
 
-        if (!desktop.value || !row.matches(":focus-visible"))
+        if (blockingOverlayOpen.value || !desktop.value || !row.matches(":focus-visible"))
             return;
         focusedRow.value = row;
         project.value = item;
@@ -87,6 +88,7 @@ export function useProjectPreview(projects: () => readonly Project[], root: Ref<
      * Reconcile focus/last-pointer selection with current row geometry, including rows moving after the final scroll event.
      */
     function scroll() {
+        if (blockingOverlayOpen.value) return clear();
         if (focusedRow.value && focusedRow.value === document.activeElement) {
             const rect = focusedRow.value.getBoundingClientRect();
             place(window.innerWidth * 0.58, rect.top + rect.height / 2, true);
@@ -108,7 +110,7 @@ export function useProjectPreview(projects: () => readonly Project[], root: Ref<
         if (!value)
             clear();
     });
-    watch([desktop, pointer, reduced], clear);
+    watch([desktop, pointer, reduced, blockingOverlayOpen], clear);
     watch(target, scroll);
     useEventListener("scroll", scroll, { passive: true });
     useEventListener("resize", clear, { passive: true });

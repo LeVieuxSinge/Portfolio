@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { contentRoutes } from "../shared/data/projects.ts";
+import { archiveReel } from "../shared/data/reel.ts";
 import { startStaticServer } from "./serve-static.mjs";
 
 // Port zero avoids a fixed-port conflict; both servers close in finally blocks even when an assertion fails.
@@ -30,10 +31,10 @@ try {
     const head = await fetch(url + "/project/ecd", { method: "HEAD" });
     assert.equal(head.status, 200);
     assert.equal((await head.arrayBuffer()).byteLength, 0);
-    const partial = await fetch(url + "/icons/favicon-32.png", { headers: { Range: "bytes=0-7" } });
+    const partial = await fetch(url + archiveReel.src, { headers: { Range: "bytes=0-7" } });
     assert.equal(partial.status, 206);
-    assert.deepEqual(Buffer.from(await partial.arrayBuffer()), fs.readFileSync(".output/public/icons/favicon-32.png").subarray(0, 8));
-    const invalidRange = await fetch(url + "/icons/favicon-32.png", { headers: { Range: "bytes=99999999-" } });
+    assert.deepEqual(Buffer.from(await partial.arrayBuffer()), fs.readFileSync(".output/public" + archiveReel.src).subarray(0, 8));
+    const invalidRange = await fetch(url + archiveReel.src, { headers: { Range: "bytes=99999999-" } });
     assert.equal(invalidRange.status, 416);
     const traversal = await fetch(url + "/..%5cpackage.json");
     assert.equal(traversal.status, 403);
@@ -47,6 +48,9 @@ try {
             assert.equal(response.status, 503);
             await response.arrayBuffer();
         }
+        const reelFailure = await fetch(failurePreview.url + archiveReel.src);
+        assert.equal(reelFailure.status, 503);
+        await reelFailure.arrayBuffer();
     }
     finally {
         await new Promise((resolve, reject) => failurePreview.server.close(error => error ? reject(error) : resolve()));

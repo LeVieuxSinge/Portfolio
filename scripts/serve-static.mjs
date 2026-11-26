@@ -11,8 +11,8 @@ const contentTypes = {
     ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".svg": "image/svg+xml",
     ".woff2": "font/woff2", ".mp4": "video/mp4", ".webm": "video/webm", ".ico": "image/x-icon",
 };
-/** Opt-in recovery fixture served as 503; no retained media file is modified. */
-const failureMedia = new Set(["/images/projects/feltkutur/showcase.webm", "/images/projects/feltkutur/1.webp"]);
+/** Opt-in gallery/reel recovery fixtures served as 503; no retained media file is modified. */
+const failureMedia = new Set(["/images/projects/feltkutur/showcase.webm", "/images/projects/feltkutur/1.webp", "/videos/reel_2020.mp4"]);
 
 /**
  * Resolve one inclusive HTTP byte range, including open-ended and suffix forms.
@@ -40,7 +40,7 @@ export function parseByteRange(value, size) {
  * Serve generated directory indexes with real 404s, HEAD, media ranges, and path containment.
  * @param {object} [options] Preview configuration.
  * @param {string} [options.root] Static output directory, resolved once at creation.
- * @param {boolean} [options.failMedia] Simulate the retained Feltkutur video/poster failure.
+ * @param {boolean} [options.failMedia] Simulate Feltkutur video/poster and Archive reel failures.
  * @returns {import('node:http').Server} Unstarted server; callers own listening/closing it.
  */
 export function createStaticServer({ root = ".output/public", failMedia = false } = {}) {

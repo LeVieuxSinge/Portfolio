@@ -2,7 +2,7 @@
 <script setup lang="ts">
 const { t } = useI18n();
 const { y, progress, introEnd, moveTo } = useDocumentScroll();
-const { isOpen } = useMenu();
+const { blockingOverlayOpen } = useOverlayState();
 const { isLoading } = useLoading();
 
 const label = computed(() => t(y.value > 8 ? "components.scroll.up" : "components.scroll.down"));
@@ -17,7 +17,7 @@ function activate() {
 
 <template>
     <aside
-        v-if="!isOpen && !isLoading"
+        v-if="!blockingOverlayOpen && !isLoading"
         class="fixed right-5 bottom-[calc(20px+env(safe-area-inset-bottom,0px))] z-30 md:right-[6px] md:bottom-[18px]"
     >
         <AppTooltip :text="label">
@@ -54,13 +54,13 @@ function activate() {
                 </svg>
                 <Icon
                     v-if="y > 8"
-                    name="material-symbols:arrow-upward-rounded"
+                    name="material-symbols:arrow-upward"
                     class="size-5"
                     aria-hidden="true"
                 />
                 <Icon
                     v-else
-                    name="material-symbols:arrow-downward-rounded"
+                    name="material-symbols:arrow-downward"
                     class="size-5"
                     aria-hidden="true"
                 />

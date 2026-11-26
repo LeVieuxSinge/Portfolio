@@ -8,6 +8,7 @@ import { capabilityStacks, cvGroups } from "../shared/data/about.ts";
 import { contributionProfiles, navigationItems, profileOrder, site, siteLocales } from "../shared/data/site.ts";
 import { archiveNeighbors, browseArchive, deriveProfiles, normalizeArchiveQuery } from "../shared/utils/catalog.ts";
 import { entryMessages } from "../app/utils/motion/tokens.ts";
+import { archiveReel } from "../shared/data/reel.ts";
 
 /**
  * Enumerate maintained files only; generated output and dependency code are separate checks.
@@ -233,11 +234,12 @@ for (const file of appFiles) {
 
 // Static shell assets supplement catalog paths. Fonts/licenses are conventional
 // module inputs and therefore do not need a direct component import to be retained.
-for (const file of [...appFiles, "shared/data/site.ts", "nuxt.config.ts"]) {
-    for (const match of fs.readFileSync(file, "utf8").matchAll(/['"`]((?:\/(?:images|models|textures|icons|fonts)\/|\/portrait\.webp|\/favicon\.ico)[^'"`\s)<>]*)['"`]/g)) requireAsset(match[1]);
+for (const file of [...appFiles, "shared/data/site.ts", "shared/data/reel.ts", "nuxt.config.ts"]) {
+    for (const match of fs.readFileSync(file, "utf8").matchAll(/['"`]((?:\/(?:images|models|videos|textures|icons|fonts)\/|\/portrait\.webp)[^'"`\s)<>]*)['"`]/g)) requireAsset(match[1]);
 }
+requireAsset(archiveReel.src);
+assert.equal(archiveReel.width / archiveReel.height, 16 / 9);
 for (const file of ["climate-crisis.woff2", "manrope-200-800.woff2", "ibm-plex-mono.woff2", "climate-crisis-OFL.txt", "manrope-OFL.txt", "ibm-plex-mono-OFL.txt", "LICENSE-material-icons.txt"]) requireAsset("/fonts/" + file);
-requireAsset("/favicon.ico");
 assert.equal(fs.readFileSync("public/CNAME", "utf8").trim(), new URL(site.origin).hostname);
 assert.ok(fs.readFileSync("public/robots.txt", "utf8").includes(site.origin + "/sitemap.xml"));
 

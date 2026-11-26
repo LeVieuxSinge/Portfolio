@@ -58,7 +58,7 @@ function activate(event: MouseEvent) {
                 >{{ title }}</span>
             </span>
             <Icon
-                name="material-symbols:arrow-outward-rounded"
+                name="material-symbols:arrow-outward"
                 aria-hidden="true"
                 data-menu-element
                 class="size-[min(40px,10dvh)] justify-self-end transition-transform duration-400 group-hover:translate-x-1 group-hover:-translate-y-1 group-focus-visible:translate-x-1 group-focus-visible:-translate-y-1 md:size-[min(72px,10dvh)]"

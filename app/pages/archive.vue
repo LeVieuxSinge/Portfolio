@@ -22,7 +22,11 @@ usePageSeo(() => t("pages.archive.title"), () => t("pages.archive.note"));
             :title="t('pages.archive.title')"
             :note="t('pages.archive.note')"
             :count="visibleProjects.length"
-        />
+        >
+            <template #leadingAction>
+                <ArchiveReelDialog />
+            </template>
+        </PageMasthead>
         <ArchiveControls
             :role="state.role"
             :sort="state.sort"

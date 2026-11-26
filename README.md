@@ -22,6 +22,7 @@ The development server binds to `127.0.0.1:3000`. No credentials or environment 
 - `app/plugins/motion.client.ts` and `app/utils/motion`: navigation phase/cover coordination, explicit element/text reveals, animation cancellation, and shared timings. Native View Transitions capture the covered handoff; AnimeJS owns visible effects.
 - `shared/data/projects.ts`: a small aggregation entry point for individual authored records in `shared/data/projects/`. Canonical profiles are derived separately from original contributions.
 - `shared/data/site.ts`: identity, contact links, site origin, locales, navigation, and profile definitions. `shared/data/about.ts` contains CV/capability facts.
+- `shared/data/reel.ts`: standalone Archive reel metadata, outside the project/gallery inventory. `ArchiveReelDialog` owns its modal, `useReelPlayback` owns audible playback/recovery, and `useOverlayState` aggregates modal suspension without changing menu navigation phases.
 - `shared/types` and `shared/utils`: content contracts, profile mapping, Archive normalization/filtering/sorting, and route helpers.
 - `app/locales/en.json` and `fr.json`: all translated text, retaining the original locale namespaces and loading corpus.
 - `public`: retained project images/videos, portrait, noise texture, local fonts/licenses, favicons, robots, and custom-domain file.
@@ -63,7 +64,7 @@ Edit individual project records in `shared/data/projects/<slug>.ts`; edit prose 
 - Keep media in authoritative source order. Image/video records are distinct types; every video requires a poster. A leading video stays first; its poster does not become another gallery item. Record actual intrinsic dimensions and localized descriptions. Keep portrait media contained.
 - Preserve applicable external links and credits, particularly ECD’s model ownership and Roman Semenenko’s original head design for Monologue.
 - Edit CV dates, organizations, and sections in `shared/data/about.ts`; localized role/qualification wording remains under `pages.about.cv`.
-- Edit shared identity/contact details in `shared/data/site.ts`. Its public portrait path is used by About and social metadata; both retained portrait files remain available pending the later asset review.
+- Edit shared identity/contact details in `shared/data/site.ts`. Its canonical `public/portrait.webp` is used by About and social metadata; the unused bundled portrait duplicate has been removed.
 
 The catalog has **16 projects, 118 ordered media items, and 119 unique asset paths**. Review ordering, contributions, credits, and links when editing project data; update these counts deliberately when changing the inventory.
 
@@ -83,6 +84,10 @@ The document-entry loader waits for the active locale, resolved page, and mounte
 
 Startup timing is logged in the development console. Append `?startup=1` to a generated preview URL to inspect bootstrap, hydration, and supported long-task timings there as well.
 
+Archive has a localized underlined reel button above the heading: beside the introduction on desktop and before it at 700px and below. It opens a full-screen Reka Dialog covering the header, with a contained 16:9 native player, sound, seeking, volume, and fullscreen controls. The original 2020 reel is 1280×720 H.264/AAC, approximately 66.8 seconds and 64.4 MiB. Its source mounts only after opening; normal Archive loading makes no reel request. Each opening starts from the beginning. Playback does not loop or dismiss the dialog at the end. Blocked playback offers Play; loading errors offer Retry.
+
+The reel uses the shared 360ms entrance and 500ms exit fades, with decorative motion suppressed for reduced motion. Escape, the close button, and backdrop clicks dismiss it; focus returns to its trigger and Archive retains its scroll position. Sound stops before closing fades or navigation, and hiding the document pauses playback until the visitor explicitly resumes it. Closing unmounts the player and releases its source. The shared blocking-overlay flag suspends Lenis, background inline videos, header controls, pointer previews, and scroll controls through the exit. Menu phases and covered route navigation retain their existing owners.
+
 ## Checks and production output
 
 ```sh
@@ -95,11 +100,11 @@ pnpm check:routes
 pnpm preview
 ```
 
-`pnpm check:content` verifies the 16-project/118-media/119-path inventory, selected membership/order, original-to-canonical profile mapping, Archive normalization and looping neighbors, 40 unique content routes, bilingual key parity, finite dynamic translation bindings, and local asset/font/license references. It currently resolves all 345 keys in each language across 115 translation calls. Unknown dynamic bindings fail until their finite domains are registered in the checker. This checks wiring and presence, not wording or factual accuracy; empty optional credits are allowed. Its report is `.cache/check-content.json`.
+`pnpm check:content` verifies the 16-project/118-media/119-path inventory, selected membership/order, original-to-canonical profile mapping, Archive normalization and looping neighbors, 40 unique content routes, bilingual key parity, finite dynamic translation bindings, and local asset/font/license/reel references. Configured favicon paths are covered by the static reference scan; the retired root ICO and logo export are no longer required. It currently resolves all 348 keys in each language across 125 translation calls. Unknown dynamic bindings fail until their finite domains are registered in the checker. This checks wiring and presence, not wording or factual accuracy; empty optional credits are allowed. Its report is `.cache/check-content.json`.
 
-`pnpm check:output` checks actual prerendered HTML, project headings/client facts, language/sharing metadata, ordered media, generated script/style/font/media references, compatibility pages, sitemap, CNAME, `.nojekyll`, and readable bilingual 404 output. Run generation first so results describe current source. `pnpm check:routes` starts its own temporary local server, verifies all 40 generated routes and HTTP behavior, then closes it; its report is `.cache/check-routes.json`. No unit test suite is currently included; these maintained checks run alongside lint and type checking. Generated `.nuxt`, `.output`, and `.cache` folders are ignored and can be regenerated from source.
+`pnpm check:output` checks actual prerendered HTML, project headings/client facts, language/sharing metadata, ordered media, generated script/style/font/media references, compatibility pages, sitemap, CNAME, `.nojekyll`, and readable bilingual 404 output. It also checks the localized Archive reel action without an initial video source and the retained reel file. Run generation first so results describe current source. `pnpm check:routes` starts its own temporary local server, verifies all 40 generated routes, reel byte ranges, and HTTP behavior, then closes it; its report is `.cache/check-routes.json`. No unit test suite is currently included; these maintained checks run alongside lint and type checking. Generated `.nuxt`, `.output`, and `.cache` folders are ignored and can be regenerated from source.
 
-`pnpm preview` serves `.output/public` at `http://127.0.0.1:3001`, including directory indexes, a real 404 response, HEAD requests, and video byte ranges. Use `pnpm preview --port 3002` for another port. `pnpm preview --fail-media` simulates failures for the first Feltkutur video/poster to review recovery behavior. Run `pnpm generate` before previewing.
+`pnpm preview` serves `.output/public` at `http://127.0.0.1:3001`, including directory indexes, a real 404 response, HEAD requests, and video byte ranges. Use `pnpm preview --port 3002` for another port. `pnpm preview --fail-media` simulates failures for the first Feltkutur video/poster and the Archive reel to review recovery behavior. Run `pnpm generate` before previewing.
 
 The navigation controller is the only writer of the shared navigation phase. Header labels, the page cover, and scroll suspension derive their flags from that phase. Entry/menu surfaces request entrance preparation while opaque; regular navigation restores scroll before revealing. Lists register their own reveal scope and retain ownership when switching to layout animation. Playback listeners/policy belong to `useInlineVideo`; image retries belong to `useImageRecovery`. Animation waiters settle when canceled, and lifecycle cleanup removes observers, listeners, timers, and pending restoration work. Motion durations are in `app/utils/motion/tokens.ts`; stacking layers and reusable badge styles are in `app/assets/css/main.css`.
 
@@ -118,28 +123,30 @@ Lint targets maintained application code, scripts, and configuration. Developmen
 
 The build reports existing upstream Vue annotation and Nitro cache-driver resolution warnings; static generation and generated-output/HTTP checks still pass. Reassess these warnings when upgrading the framework. Browser checks used the in-app Chromium browser, not physical devices. Real 200% browser zoom/enlarged text, reduced-motion/data-saving preferences, Safari autoplay, touch devices, and screen-reader speech remain unverified. Zoom shortcuts did not change the harness viewport, and its available controls did not expose preference emulation. These limits are not replaced by the narrow-viewport checks.
 
+### Reel and asset verification (before favicon replacement)
+
+The earlier asset pass preserved the original reel, canonical portrait, then-current favicon files, active project records, and existing translations byte-for-byte. At that checkpoint, the 23 approved deletions were checked against source and fresh generated output, and the temporary SVG export passed geometry/color/stroke comparison. Frozen installation, lint, type checking, source checks, generation, generated-output checks, and all 40 HTTP routes passed. Those results predate the owner's favicon replacement and subsequent cleanup; no validation commands were run for the favicon cleanup.
+
+Browser checks cover the aligned desktop action, 320px French layout, 700/701px breakpoint, contained player, audible start, keyboard pause/resume, native seeking/mute/fullscreen entry and exit, focus containment, Escape/backdrop/close, three fresh openings, query-preserving language changes, and Back/Forward cleanup. An observed local server recorded zero reel requests before opening, followed by a video byte-range request. Closing retains the exact tested 67px scroll position and restores trigger focus without native focus scrolling. Simulated French loading failures/retries remain visible after state updates; animated opacity is kept outside Reka's merged style bindings to prevent recovery from making the dialog transparent.
+
+Play-recovery UI was exercised after an interrupted start; a browser-enforced autoplay rejection was not forced. Switching/hiding harness tabs did not emit a document-hidden state, so that pause/resume policy still needs real-browser verification. Reduced-motion preference emulation, physical iOS/Android behavior, and Safari audio/fullscreen policy also remain device-testing limits.
+
 ## Deployment and publication review
 
 GitHub Actions installs the frozen lockfile with Node 24.15.0 and pnpm 12.6.0, runs lint, type checking, and source/content checks, generates static output, verifies generated HTML and HTTP routes, and deploys the artifact to GitHub Pages on `master`. Pull requests validate without deploying. `public/CNAME` retains `xavierchampoux.com`.
 
 For deployment, configure the repository's **Settings → Pages → Source** as **GitHub Actions**, retain the custom domain and its DNS configuration, and merge approved changes to `master` (or run the workflow manually on that branch). Only `.output/public` is uploaded; the Nitro generation server is not deployed. A local `pnpm generate`/preview does not publish anything. If the domain changes, update `shared/data/site.ts`, `public/CNAME`, and `public/robots.txt` together and verify canonical/alternate URLs before deploying. Retain font and icon licenses in the artifact.
 
-This pass does **not** publish the site. The owner will perform the shared/page/CV and 16 individual project reviews separately; no wording, locale values, client names, contributions, or credits were approved or rewritten here. Review both languages, external destinations (including suspicious endings), project/client treatment for school and personal work, CV dates/qualifications, awards, and whether public appearances were attendance, representation, or speaking. The CV’s Pixistudio 2021–2026 dates and school/award details remain authored claims. Review Bromont’s interface-design narrative against its original contribution roles, ECD’s supplied-model ownership, and Roman Semenenko’s Monologue head-design credit. External URL syntax is checked, but external availability and publication rights are not independently certified.
+This pass does **not** publish the site. The owner will perform the shared/page/CV and 16 individual project reviews separately. Existing wording, locale values, client names, contributions, and credits remain unchanged; only the new reel interface copy was added in both languages. Review both languages, external destinations (including suspicious endings), project/client treatment for school and personal work, CV dates/qualifications, awards, and whether public appearances were attendance, representation, or speaking. The CV’s Pixistudio 2021–2026 dates and school/award details remain authored claims. Review Bromont’s interface-design narrative against its original contribution roles, ECD’s supplied-model ownership, and Roman Semenenko’s Monologue head-design credit. External URL syntax is checked, but external availability and publication rights are not independently certified.
 
 Browser verification includes desktop and 320px French layouts, covered Home/Work/About/menu navigation, menu interruption with Back, focus containment/restoration, in-place Archive controls, saved-position restoration, locale/query preservation, stationary-pointer previews after scrolling, constant preview sizing/overflow, muted keyboard-operated playback, and simulated image/video failures with retry controls. Physical iOS/Android touch behavior, Safari autoplay policy, browser data-saving/reduced-motion preferences, screen-reader speech output, OS text settings, and real browser zoom still need device testing before publication. Viewport emulation and accessibility-tree inspection do not replace those checks.
 
 Future Home artwork/easter eggs, 3D scenes, immersive first-video expansion, light mode, downloadable CV generation, and alternative hosting remain outside this release.
 
-## Retained media
+## Asset decisions and favicons
 
-These files remain intact. Choose **integrate**, **retain for a concrete future use**, or **remove** in a separately approved asset pass; reference and output checks must accompany any later deletion. Git history is retained.
+The 2020 reel is integrated into Archive without changing its original file. The approved 23 obsolete files were removed: the head model, five deck images, 14 Portfolio V1 files (including its showcase video), two Portfolio V2 images, and the bundled portrait duplicate. They had no application consumers. These removals save 13,871,127 bytes (13.2 MiB) and leave the active catalog's 16 projects, 118 media items, and 119 referenced paths unchanged. The temporary deleted-file guard was subsequently retired; maintained asset checks cover current references. Git history remains intact.
 
-| Retained candidate | Current use / decision needed |
-| --- | --- |
-| `public/videos/reel_2020.mp4` — 67,550,308 bytes (64.4 MiB) | Unused and copied into public output. Decide this first because of its output size. |
-| `public/models/head.glb` | Deferred 3D work; no active experience consumes it. |
-| `public/images/decks/deck_*.webp` — five files | Former Home decks; no active page consumes them. |
-| `public/images/projects/portfoliov1/` and `portfoliov2/` | Older galleries excluded from the 16 active projects. |
-| `public/icons/favicon-{128,152,167,192,196}.png` | No active shell reference; 32px and 180px icons plus `public/favicon.ico` remain active/fallback assets. |
-| `app/assets/images/profile-logo.svg` | Unused image; the active logo is a Vue SVG component. |
-| `app/assets/images/portrait.webp` | Retained duplicate; `public/portrait.webp` is canonical for About and metadata. |
+The owner supplied replacement favicons in `public/icons/` and configured the 16/32/48/180/192/512px PNGs in `nuxt.config.ts`, including the 180px Apple touch icon. The legacy root ICO and temporary standalone logo export were subsequently removed, along with the export-comparison helper and obsolete ICO requirement. The live website logo remains the inline `ProfileLogo.vue` component.
+
+The favicon configuration and new icon files remain owner-managed. No validation commands, build, deployment, or unrelated content review were performed for this cleanup.

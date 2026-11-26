@@ -108,7 +108,7 @@
                 }
             },
             "title": "À propos",
-            "note": "Un peu de ma façon de penser, de créer et d’imaginer la suite.",
+            "note": "Quelques mots sur qui je suis, ce qui me motive et la suite des choses.",
             "chapter": "Un peu de moi",
             "statements": {
                 "1": {
@@ -163,7 +163,7 @@
         },
         "home": {
             "title": "Portfolio",
-            "introduction": "Je réunis design, code et expériences en temps réel. Un peu de curiosité mène loin.",
+            "introduction": "Je réunis design, programmation et expériences interactives. La curiosité fait le reste.",
             "explore": "Poursuivre la visite"
         },
         "work": {
@@ -175,7 +175,7 @@
         },
         "archive": {
             "title": "Archive",
-            "note": "Des expériences, des explorations et d’autres créations en chemin.",
+            "note": "Des expériences, des explorations et d'autres choses que j'ai réalisées au fil du temps.",
             "listLabel": "Projets archivés",
             "filterLabel": "Filtrer par profil",
             "sortLabel": "Trier les projets",
@@ -185,7 +185,12 @@
             "oldest": "Plus anciens",
             "byTitle": "Titre",
             "empty": "Aucun projet ne correspond à ce profil.",
-            "results": "{count} projets"
+            "results": "{count} projets",
+            "reel": {
+                "open": "Voir la bande démo 2020",
+                "title": "Bande démo 2020",
+                "description": "Voir la bande démo 2020 avec son. Le lecteur propose des commandes de lecture et de volume."
+            }
         },
         "project": {
             "selected": "Projet choisi",

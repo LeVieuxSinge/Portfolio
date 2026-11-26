@@ -14,7 +14,12 @@ export default defineNuxtConfig({
             htmlAttrs: { lang: "en" },
             meta: [{ name: "theme-color", content: "#111211" }],
             link: [
+                { rel: "icon", type: "image/png", href: "/icons/favicon-16.png", sizes: "16x16" },
                 { rel: "icon", type: "image/png", href: "/icons/favicon-32.png", sizes: "32x32" },
+                { rel: "icon", type: "image/png", href: "/icons/favicon-48.png", sizes: "48x48" },
+                { rel: "icon", type: "image/png", href: "/icons/favicon-180.png", sizes: "180x180" },
+                { rel: "icon", type: "image/png", href: "/icons/favicon-192.png", sizes: "192x192" },
+                { rel: "icon", type: "image/png", href: "/icons/favicon-512.png", sizes: "512x512" },
                 { rel: "apple-touch-icon", href: "/icons/favicon-180.png" },
             ],
         },

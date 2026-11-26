@@ -48,7 +48,7 @@ useHead(() => ({ title: t(missing.value ? "pages.error.title" : "pages.error.fai
             class="action-link w-fit"
             @click.prevent="clearError({ redirect: home })"
         >{{ t('pages.error.home') }}<Icon
-            name="material-symbols:arrow-outward-rounded"
+            name="material-symbols:arrow-outward"
             aria-hidden="true"
             class="size-6"
         /></a>

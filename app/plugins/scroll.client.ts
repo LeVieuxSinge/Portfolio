@@ -4,11 +4,11 @@ import type { DocumentScroller } from "~/utils/scroll";
 
 /** Install one document-scroll owner; all overlay locks and router restoration converge here. */
 export default defineNuxtPlugin<{ scroll: DocumentScroller }>((app) => {
-    const { isOpen } = useMenu();
+    const { blockingOverlayOpen } = useOverlayState();
     const { isLoading } = useLoading();
     const { pageCovered } = usePageTransition();
 
-    const locked = computed(() => isOpen.value || isLoading.value || pageCovered.value);
+    const locked = computed(() => blockingOverlayOpen.value || isLoading.value || pageCovered.value);
 
     const scroll = createDocumentScroll(app, useScrollState(), locked);
 

@@ -11,7 +11,7 @@ export const site = {
 
     /** Authored footer year, intentionally independent of server/client clocks. */
     copyrightYear: 2026,
-    /** One canonical public portrait reference; retain its bundled duplicate until asset review. */
+    /** Canonical public portrait shared by About and social metadata. */
     portrait: {
         /** Root-relative path shared by About and social metadata. */
         src: "/portrait.webp",

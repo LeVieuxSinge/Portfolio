@@ -103,12 +103,12 @@
                 },
                 "teaching": {
                     "pixistudio": {
-                        "title": "Blender training"
+                        "title": "Blender Training"
                     }
                 }
             },
             "title": "About",
-            "note": "A little about how I think, what I make and what’s next.",
+            "note": "A little about who I am, what drives me and what's next.",
             "chapter": "A little about me",
             "statements": {
                 "1": {
@@ -121,7 +121,7 @@
                 },
                 "3": {
                     "title": "Always learning. Usually tinkering.",
-                    "body": "Outside of work, I build indie games on my own and follow my curiosity through data, finance, learning and technology. The project list tends to grow faster than it shrinks."
+                    "body": "Outside of work, I build indie games on my own and follow my curiosity through technology, finance and learning new things in general. The project list tends to grow faster than it shrinks."
                 }
             },
             "whatIdo": "What I do",
@@ -163,12 +163,12 @@
         },
         "home": {
             "title": "Portfolio",
-            "introduction": "I bring design, code and real-time experiences together. A little curiosity goes a long way.",
+            "introduction": "I bring design, code and real-time experiences together. Curiosity does the rest.",
             "explore": "Continue exploring"
         },
         "work": {
             "title": "Work",
-            "note": "Selected projects at the intersection of design, code and real-time experiences.",
+            "note": "A selection of projects where design, technology and interactivity meet.",
             "listLabel": "Selected projects",
             "invitation": "Curious about the person behind the projects?",
             "aboutCv": "About & CV"
@@ -185,7 +185,12 @@
             "oldest": "Oldest first",
             "byTitle": "Title",
             "empty": "No projects match this profile.",
-            "results": "{count} projects"
+            "results": "{count} projects",
+            "reel": {
+                "open": "Watch the 2020 reel",
+                "title": "2020 reel",
+                "description": "Watch the 2020 reel with sound. Playback and volume controls are available in the player."
+            }
         },
         "project": {
             "selected": "Selected work",
