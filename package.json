@@ -22,6 +22,7 @@
         "@nuxt/icon": "2.6.2",
         "@nuxtjs/i18n": "10.6.0",
         "@tailwindcss/vite": "4.3.5",
+        "@types/three": "0.187.0",
         "@vueuse/core": "15.0.0",
         "@vueuse/nuxt": "15.0.0",
         "animejs": "4.5.0",
@@ -30,6 +31,8 @@
         "nuxt": "4.6.4",
         "reka-ui": "2.11.0",
         "tailwindcss": "4.3.5",
+        "three": "0.187.0",
+        "three-mesh-bvh": "0.10.0",
         "typescript": "6.0.3",
         "vue-tsc": "3.3.14"
     },

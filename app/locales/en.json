@@ -164,7 +164,32 @@
         "home": {
             "title": "Portfolio",
             "introduction": "I bring design, code and real-time experiences together. Curiosity does the rest.",
-            "explore": "Continue exploring"
+            "explore": "Continue exploring",
+            "device": {
+                "controls": "3D device controls",
+                "power": "Power switch",
+                "plug": "Power plug",
+                "pencil": "Pencil",
+                "toggleGuide": "Toggle",
+                "pressGuide": "Press",
+                "holdGuide": "Hold",
+                "dragGuide": "Drag",
+                "tiltGuide": "Tilt",
+                "rotateGuide": "Rotate",
+                "unplugGuide": "Unplug",
+                "detachGuide": "Detach",
+                "drawGuide": "Draw",
+                "primary": "Primary button, send a pulse across the display",
+                "secondary": "Hold the secondary button to pause the wave",
+                "meta1": "Meta button 1, show the frontend sphere",
+                "meta2": "Meta button 2, show the UI/UX cylinder",
+                "meta3": "Meta button 3, show the 3D cube",
+                "meta4": "Meta button 4, show the particle grid",
+                "joystick": "Joystick, use the arrow keys to orbit the particles",
+                "slider": "Slider, use the arrow keys to change particle hue",
+                "sound": "Sound knob, use the arrow keys to change wave amplitude",
+                "speed": "Speed knob, use the arrow keys to change wave speed and frequency"
+            }
         },
         "work": {
             "title": "Work",

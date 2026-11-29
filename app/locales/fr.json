@@ -164,7 +164,32 @@
         "home": {
             "title": "Portfolio",
             "introduction": "Je réunis design, programmation et expériences interactives. La curiosité fait le reste.",
-            "explore": "Poursuivre la visite"
+            "explore": "Poursuivre la visite",
+            "device": {
+                "controls": "Commandes de l’appareil 3D",
+                "power": "Interrupteur d’alimentation",
+                "plug": "Fiche d’alimentation",
+                "pencil": "Crayon",
+                "toggleGuide": "Basculer",
+                "pressGuide": "Appuyer",
+                "holdGuide": "Maintenir",
+                "dragGuide": "Glisser",
+                "tiltGuide": "Incliner",
+                "rotateGuide": "Tourner",
+                "unplugGuide": "Débrancher",
+                "detachGuide": "Détacher",
+                "drawGuide": "Dessiner",
+                "primary": "Bouton principal, lancer une impulsion à l’écran",
+                "secondary": "Maintenez le bouton secondaire enfoncé pour mettre l’onde en pause",
+                "meta1": "Bouton méta 1, afficher la sphère du développement web",
+                "meta2": "Bouton méta 2, afficher le cylindre UI/UX",
+                "meta3": "Bouton méta 3, afficher le cube 3D",
+                "meta4": "Bouton méta 4, afficher la grille de particules",
+                "joystick": "Manette, utilisez les flèches pour tourner autour des particules",
+                "slider": "Curseur, utilisez les flèches pour changer la teinte des particules",
+                "sound": "Molette de volume, utilisez les flèches pour modifier l’amplitude de l’onde",
+                "speed": "Molette de vitesse, utilisez les flèches pour modifier la vitesse et la fréquence de l’onde"
+            }
         },
         "work": {
             "title": "Projets",

@@ -45,7 +45,10 @@ for (const route of contentRoutes) {
             assert.ok(existsSync(path.join(output, pathname)), `Missing generated asset: ${route}: ${pathname}`);
         }
     }
-    if (route === "/" || route === "/fr") assert.ok(!html.includes("components.scroll"));
+    if (route === "/" || route === "/fr") {
+        assert.ok(!html.includes("components.scroll"));
+        assert.doesNotMatch(html, /<link\b[^>]*\/draco_(?:decoder|wasm_wrapper)\./, `Draco must load on demand: ${route}`);
+    }
     if (route === "/archive" || route === "/fr/archive") {
         assert.match(html, /data-reel-trigger/, `Missing rendered reel action: ${route}`);
         assert.ok(html.includes(route.startsWith("/fr") ? "Voir la bande démo 2020" : "Watch the 2020 reel"));

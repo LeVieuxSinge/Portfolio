@@ -9,11 +9,25 @@ const essentialTasks: ReadinessTask[] = ["locale", "route", "shell"];
  */
 export function useLoading() {
     const completed = useState<ReadinessTask[]>("entry-readiness", () => []);
+    const pending = useState("entry-readiness-holds", () => 0);
     const phase = useState<"loading" | "revealing" | "complete">("entry-phase", () => "loading");
 
     const isLoading = computed(() => phase.value !== "complete");
     const isRevealing = computed(() => phase.value === "revealing");
-    const ready = computed(() => essentialTasks.every(task => completed.value.includes(task)));
+    const ready = computed(() => pending.value === 0 && essentialTasks.every(task => completed.value.includes(task)));
+
+    /** Register work owned by the initial page and return an idempotent release callback. */
+    function holdEntry() {
+        if (phase.value !== "loading") return;
+
+        pending.value++;
+        let released = false;
+        return () => {
+            if (released) return;
+            released = true;
+            pending.value--;
+        };
+    }
 
     /**
      * Record an essential locale/route/shell milestone once; repeated lifecycle notifications are harmless.
@@ -36,5 +50,5 @@ export function useLoading() {
         if (ready.value && phase.value === "loading") phase.value = "revealing";
     }
 
-    return { isLoading, isRevealing, ready, complete, beginReveal, finish };
+    return { isLoading, isRevealing, ready, holdEntry, complete, beginReveal, finish };
 }

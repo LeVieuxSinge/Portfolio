@@ -64,6 +64,17 @@ export default defineNuxtConfig({
         // Shared typed records are application source, including during server-side generation.
         ssr: { noExternal: [/[/\\]shared[/\\]/] },
     },
+    hooks: {
+        "build:manifest"(manifest) {
+            // Keep Home's renderer on demand and let Draco request only its configured decoder files.
+            for (const [source, asset] of Object.entries(manifest)) {
+                if (/(^|\/)utils\/home-model\.ts$/.test(source) || /^draco_(decoder|wasm_wrapper)\./.test(asset.file)) {
+                    asset.prefetch = false;
+                    asset.preload = false;
+                }
+            }
+        },
+    },
     eslint: {
         config: { stylistic: { indent: 4, semi: true, quotes: "double" } },
     },

@@ -10,10 +10,10 @@
     --color-ink: #eeeee7;
     --color-muted: #a1a39c;
     --color-line: #393b36;
-    --color-frontend: #649c91;
-    --color-uiux: #6f4e4c;
-    --color-art: #be8b61;
-    --color-programming: #deded8;
+    --color-frontend: rgb(100, 156, 145);
+    --color-uiux: rgb(111, 78, 76);
+    --color-art: rgb(190, 139, 97);
+    --color-programming: rgb(222, 222, 216);
     --font-display: "Climate Crisis", sans-serif;
     --font-sans: "Manrope", sans-serif;
     --font-mono: "IBM Plex Mono", monospace;

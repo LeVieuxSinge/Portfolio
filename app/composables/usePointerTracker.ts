@@ -3,11 +3,12 @@ import { motionDurations } from "~/utils/motion/tokens";
 /**
  * Share one lifecycle-managed mouse tracker across cursor, icon, and previews.
  * VueUse creates an isolated instance during SSR and a subscriber-owned scope on the client.
- * @returns Read-only viewport point/target refs; null hides mouse-only decoration.
+ * @returns Read-only mouse coordinates, target, and primary-button state.
  */
 export const usePointerTracker = createSharedComposable(() => {
     const point = shallowRef<{ x: number; y: number } | null>(null);
     const target = shallowRef<Element | null>(null);
+    const pressed = shallowRef(false);
     /** RAF/performance timestamp in milliseconds until reveal/layout hit-testing can stop. */
     let settlingUntil = 0;
 
@@ -40,18 +41,22 @@ export const usePointerTracker = createSharedComposable(() => {
     function update(event: PointerEvent) {
         point.value = event.pointerType === "mouse" ? { x: event.clientX, y: event.clientY } : null;
         target.value = point.value && event.target instanceof Element ? event.target : null;
+        pressed.value = event.pointerType === "mouse" && (event.buttons & 1) !== 0;
     }
 
-    useEventListener("pointermove", update, { passive: true });
-    useEventListener("pointerdown", update, { passive: true });
+    useEventListener(["pointermove", "pointerdown", "pointerup"], update, { passive: true, capture: true });
+    useEventListener(["pointercancel", "blur"], () => {
+        pressed.value = false;
+    });
     useEventListener("pointerout", (event: PointerEvent) => {
         if (!event.relatedTarget) {
             pause();
             point.value = null;
             target.value = null;
+            pressed.value = false;
         }
     });
     useEventListener("scroll", trackScroll, { passive: true });
 
-    return { point: readonly(point), target: readonly(target) };
+    return { point: readonly(point), target: readonly(target), pressed: readonly(pressed) };
 });

@@ -1,4 +1,3 @@
-<!-- Keep the reserved artwork region empty and let enlarged introduction text grow with the viewport. -->
 <script setup lang="ts">
 import { site } from "#shared/data/site";
 import { profileOrder } from "#shared/utils/catalog";
@@ -13,8 +12,10 @@ usePageSeo(() => t("pages.home.title"), () => t("pages.home.introduction"));
     <main
         id="main"
         tabindex="-1"
-        class="page-gutter flex min-h-[calc(100svh-var(--header-height))] flex-col pb-[30px] md:pb-[45px]"
+        class="page-gutter isolate flex min-h-[calc(100svh-var(--header-height))] flex-col pb-[30px] md:pb-[45px]"
     >
+        <HomeGrid />
+        <HomeModel />
         <h1
             data-reveal
             class="sr-only"
@@ -25,7 +26,7 @@ usePageSeo(() => t("pages.home.title"), () => t("pages.home.introduction"));
             class="min-h-20 flex-1 md:min-h-[180px]"
             aria-hidden="true"
         />
-        <div class="flex w-full flex-col gap-[35px] max-md:mx-auto max-md:max-w-[640px] md:flex-row md:items-end md:justify-between md:gap-[60px]">
+        <div class="home-copy relative z-10 flex w-full flex-col gap-[35px] max-md:mx-auto max-md:max-w-[640px] md:flex-row md:items-end md:justify-between md:gap-[60px]">
             <div class="min-w-0 md:max-w-[600px]">
                 <p
                     data-reveal
@@ -69,3 +70,13 @@ usePageSeo(() => t("pages.home.title"), () => t("pages.home.introduction"));
         </div>
     </main>
 </template>
+
+<style scoped>
+.home-copy {
+    text-shadow:
+        -1px -1px 1px var(--color-paper),
+        1px -1px 1px var(--color-paper),
+        -1px 1px 1px var(--color-paper),
+        1px 1px 1px var(--color-paper);
+}
+</style>

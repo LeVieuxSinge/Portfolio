@@ -4,6 +4,7 @@ export const cursorGeometry = {
     diameter: 48,
     /** Unitless enlargement over links/buttons; preview offset uses this radius. */
     hoverScale: 1.5,
+    pressScale: 0.75,
 } as const;
 
 /**

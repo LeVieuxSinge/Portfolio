@@ -1,5 +1,5 @@
 import { animate, onScroll, splitText, stagger } from "animejs";
-import { motionDurations } from "./tokens";
+import { motionDurations, pageElementReveal } from "./tokens";
 import { nextTick } from "vue";
 
 /** A component-owned island excluded from the global element selector. */
@@ -129,7 +129,7 @@ export function createPageReveals(options: {
             if (observer)
                 observers.push(observer);
             animations.push(animate(element, {
-                opacity: [0, 1], y: [visible ? 22 : 30, 0], duration: motionDurations.reveal, delay, ease: "out(4)",
+                opacity: [0, 1], y: [visible ? pageElementReveal.offset : 30, 0], duration: motionDurations.reveal, delay, ease: pageElementReveal.ease,
                 ...(observer ? { autoplay: observer } : {}),
             }));
         }

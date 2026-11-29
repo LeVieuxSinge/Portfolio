@@ -25,7 +25,12 @@ export const motionDurations = {
     listLayout: 450,
     /** Menu line/cross interpolation, independent of Teleport reparenting. */
     icon: 400,
+    /** Cursor tracking and return from a mouse press. */
+    cursor: 200,
 } as const;
+
+/** The entrance shared by visible page elements and the homepage model. */
+export const pageElementReveal = { offset: 22, ease: "out(4)" } as const;
 
 /** Message IDs are shared by both locales; order is shuffled once and serialized by SSR. */
 export const entryMessages = {
