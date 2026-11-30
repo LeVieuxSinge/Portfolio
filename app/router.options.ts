@@ -2,7 +2,6 @@ import type { RouterConfig } from "@nuxt/schema";
 import { useNuxtApp } from "#app";
 
 export default {
-
     /**
      * Delegate saved-position/anchor restoration to the client scroll service; returning false suppresses Vue Router's competing native movement.
      */

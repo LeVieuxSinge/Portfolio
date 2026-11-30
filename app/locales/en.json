@@ -151,11 +151,11 @@
             "stack": "Development stack",
             "cvTitle": "CV / A few milestones",
             "cvSections": {
-                "experiences": "Experience",
+                "experiences": "Professional Experiences",
                 "education": "Education",
                 "awards": "Awards",
                 "teaching": "Teaching",
-                "publicPresence": "Public presence"
+                "publicPresence": "Speaking & Events"
             },
             "lookingAhead": "Looking ahead",
             "robotics": "Industrial robotics and automation are a direction I’d love to explore: another way to bring code, systems and the physical world together.",

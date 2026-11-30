@@ -151,11 +151,11 @@
             "stack": "Outils et technologies",
             "cvTitle": "CV / Quelques repères",
             "cvSections": {
-                "experiences": "Expérience",
+                "experiences": "Expérience Professionnelle",
                 "education": "Formation",
-                "awards": "Distinctions",
+                "awards": "Prix et Distinctions",
                 "teaching": "Enseignement",
-                "publicPresence": "Présence publique"
+                "publicPresence": "Conférences et Événements"
             },
             "lookingAhead": "Pour la suite",
             "robotics": "La robotique industrielle et l’automatisation sont une voie que j’aimerais explorer : rapprocher le code, les systèmes et le monde physique.",
