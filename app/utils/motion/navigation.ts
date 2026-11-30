@@ -1,8 +1,8 @@
 import type { NuxtApp } from "#app";
 import type { Ref } from "vue";
 import { nextTick } from "vue";
-import type { NavigationPhase } from "../../composables/useNavigationState";
-import { isLocaleNavigation, needsCoveredNavigation } from "#shared/utils/navigation";
+import type { NavigationPhase } from "../../composables/navigation/useNavigationState";
+import { isLocaleNavigation, needsCoveredNavigation } from "~/utils/navigation";
 import { motionDurations } from "./tokens";
 import { createAnimationScope } from "./scope";
 import type { createPageReveals } from "./reveals";

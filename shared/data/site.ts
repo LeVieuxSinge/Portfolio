@@ -14,7 +14,7 @@ export const site = {
     /** Canonical public portrait shared by About and social metadata. */
     portrait: {
         /** Root-relative path shared by About and social metadata. */
-        src: "/portrait.webp",
+        src: "/images/portrait.webp",
         /** Intrinsic file width in pixels, used to reserve the image ratio. */
         width: 819,
         /** Intrinsic file height in pixels, used to reserve the image ratio. */
@@ -45,21 +45,8 @@ export const navigationItems = [
     { id: "about", path: "/about" },
 ] as const;
 
-/** Ordered canonical profiles and literal Tailwind swatches, scanned during CSS generation. */
-export const profiles = [
-    { id: "frontend", swatch: "bg-frontend" },
-    { id: "uiux", swatch: "bg-uiux" },
-    { id: "art", swatch: "bg-art" },
-    { id: "programming", swatch: "bg-programming" },
-] as const satisfies readonly {
-    /** Canonical badge/filter/translation identity. */
-    id: ProfileId;
-    /** Literal Tailwind class; keep it statically discoverable by the scanner. */
-    swatch: string;
-}[];
-
 /** Shared derivation/filter order: frontend → UI/UX → art → programming. */
-export const profileOrder: readonly ProfileId[] = profiles.map(profile => profile.id);
+export const profileOrder: readonly ProfileId[] = ["frontend", "uiux", "art", "programming"];
 
 /** Original contribution IDs remain factual data even when several map to one profile. */
 export const contributionProfiles: Record<ContributionRoleId, ProfileId> = {

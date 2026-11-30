@@ -16,15 +16,16 @@ The development server binds to `127.0.0.1:3000`. No credentials or environment 
 ## Application structure
 
 - `app/pages`: Home, Work, Archive, About, and the shared project page; `/projects` is a static-compatible Work redirect.
-- `app/components`: shared identity/navigation, accessible dialogs/tooltips, project lists/media, About sections, and scroll control.
-- `app/composables`: loading readiness/progress/messages, typed Archive controls/context, modal focus/Teleport, list motion, shared pointer tracking, preview pursuit, media recovery, metadata, and scroll access.
+- `app/components`: feature folders for Home, About, Archive, projects, the site shell, and loading, plus shared UI and effects.
+- `app/composables`: feature folders with named exports from each `index.ts` for Nuxt auto-imports.
+- `app/assets/css/main.css`: Tailwind entry point for global foundations, shared utilities, and document motion. Component styles live with their templates.
 - `app/plugins/scroll.client.ts`, `app/utils/scroll.ts`, and `app/router.options.ts`: one Lenis owner for movement, anchors, progress, suspension, and saved-position restoration. The router delegates restoration to this service.
 - `app/plugins/motion.client.ts` and `app/utils/motion`: navigation phase/cover coordination, explicit element/text reveals, animation cancellation, and shared timings. Native View Transitions capture the covered handoff; AnimeJS owns visible effects.
 - `shared/data/projects.ts`: a small aggregation entry point for individual authored records in `shared/data/projects/`. Canonical profiles are derived separately from original contributions.
-- `shared/data/site.ts`: identity, contact links, site origin, locales, navigation, and profile definitions. `shared/data/about.ts` contains CV/capability facts.
-- `shared/data/reel.ts`: standalone Archive reel metadata, outside the project/gallery inventory. `ArchiveReelDialog` owns its modal, `useReelPlayback` owns audible playback/recovery, and `useOverlayState` aggregates modal suspension without changing menu navigation phases.
-- `shared/types` and `shared/utils`: content contracts, profile mapping, Archive normalization/filtering/sorting, and route helpers.
-- `app/locales/en.json` and `fr.json`: all translated text, retaining the original locale namespaces and loading corpus.
+- `shared/data/site.ts`: identity, contact links, site origin, locales, navigation, and profile order. `app/data/about.ts` contains CV/capability facts.
+- `app/data/reel.ts`: standalone Archive reel metadata, outside the project/gallery inventory. `ArchiveReelDialog` owns its modal, `useReelPlayback` owns audible playback/recovery, and `useOverlayState` aggregates modal suspension without changing menu navigation phases.
+- `shared/types` and `shared/utils`: catalog types, profile derivation, and localized path construction. `app/utils` owns Archive browsing, browser navigation, pointer geometry, and the lazy Home scene.
+- `app/locales/en.json` and `fr.json`: all translated text, ordered by interface and content display order, with matching keys across both languages.
 - `public`: retained project images/videos, portrait, noise texture, local fonts/licenses, favicons, robots, and custom-domain file.
 - `server/routes/sitemap.xml.ts`: generates the sitemap during prerendering; the deployed site needs no server.
 - `scripts`: source/content integrity, static preview, generated-HTML verification, and HTTP route checks.
@@ -54,7 +55,7 @@ Archive is linked globally only from the menu. Its URL contract is `role=fronten
 
 ## Editing content
 
-Edit individual project records in `shared/data/projects/<slug>.ts`; edit prose in the existing locale files under `pages.project.items.<slug>`. Add translations in both languages, including summary, context, contribution, link labels, credits, and every media description. Keep proper names intact. Use only responsibilities supported by source material.
+Edit individual project records in `shared/data/projects/<slug>.ts`; edit prose in the existing locale files under `pages.project.items.<slug>`. Add translations in both languages, including summary, context, contribution, link labels, and every media description. Declare a `creditsKey` for projects with attribution and provide its text in both languages. Keep proper names intact. Use only responsibilities supported by source material.
 
 - Preserve stable slugs. Derive routes from them instead of storing route strings.
 - Set each project's `client` independently of its `title`. Review client names and the treatment of school/personal projects before publication. This field appears only in project facts; Work/Archive retain their Project column.
@@ -63,8 +64,8 @@ Edit individual project records in `shared/data/projects/<slug>.ts`; edit prose 
 - Tags describe tools/techniques. Optional `tagLabels` hold project-specific wording, such as Schluter's Unreal Engine 4, alongside its unchanged Level Creation and Blueprint tags. Optional `preview` selects a retained image independently of the hero.
 - Keep media in authoritative source order. Image/video records are distinct types; every video requires a poster. A leading video stays first; its poster does not become another gallery item. Record actual intrinsic dimensions and localized descriptions. Keep portrait media contained.
 - Preserve applicable external links and credits, particularly ECD’s model ownership and Roman Semenenko’s original head design for Monologue.
-- Edit CV dates, organizations, and sections in `shared/data/about.ts`; localized role/qualification wording remains under `pages.about.cv`.
-- Edit shared identity/contact details in `shared/data/site.ts`. Its canonical `public/portrait.webp` is used by About and social metadata; the unused bundled portrait duplicate has been removed.
+- Edit CV dates, organizations, and sections in `app/data/about.ts`; localized role/qualification wording remains under `pages.about.cv`.
+- Edit shared identity/contact details in `shared/data/site.ts`. About and default social metadata use `public/images/portrait.webp`.
 
 The catalog has **16 projects, 118 ordered media items, and 119 unique asset paths**. Review ordering, contributions, credits, and links when editing project data; update these counts deliberately when changing the inventory.
 
@@ -100,7 +101,7 @@ pnpm check:routes
 pnpm preview
 ```
 
-`pnpm check:content` verifies the 16-project/118-media/119-path inventory, selected membership/order, original-to-canonical profile mapping, Archive normalization and looping neighbors, 40 unique content routes, bilingual key parity, finite dynamic translation bindings, and local asset/font/license/reel references. Configured favicon paths are covered by the static reference scan; the retired root ICO and logo export are no longer required. It currently resolves all 348 keys in each language across 125 translation calls. Unknown dynamic bindings fail until their finite domains are registered in the checker. This checks wiring and presence, not wording or factual accuracy; empty optional credits are allowed. Its report is `.cache/check-content.json`.
+`pnpm check:content` verifies the 16-project/118-media/119-path inventory, selected membership/order, original-to-canonical profile mapping, Archive normalization and looping neighbors, 40 unique content routes, bilingual key parity, finite dynamic translation bindings, and local asset/font/license/reel references. Configured favicon paths are covered by the static reference scan; the retired root ICO and logo export are no longer required. The checker rejects missing and unreferenced keys after resolving finite dynamic bindings and the build-time 404 references. Its report at `.cache/check-content.json` includes the key and translation-call counts.
 
 `pnpm check:output` checks actual prerendered HTML, project headings/client facts, language/sharing metadata, ordered media, generated script/style/font/media references, compatibility pages, sitemap, CNAME, `.nojekyll`, and readable bilingual 404 output. It also checks the localized Archive reel action without an initial video source and the retained reel file. Run generation first so results describe current source. `pnpm check:routes` starts its own temporary local server, verifies all 40 generated routes, reel byte ranges, and HTTP behavior, then closes it; its report is `.cache/check-routes.json`. No unit test suite is currently included; these maintained checks run alongside lint and type checking. Generated `.nuxt`, `.output`, and `.cache` folders are ignored and can be regenerated from source.
 

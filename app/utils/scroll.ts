@@ -5,8 +5,8 @@ import { watch } from "vue";
 import { START_LOCATION } from "vue-router";
 import type { RouteLocationNormalized } from "vue-router";
 import type { ScrollMoveOptions, ScrollTarget } from "../types/scroll";
-import type { useScrollState } from "../composables/useScrollState";
-import { isLocaleNavigation, scrollDownTarget } from "#shared/utils/navigation";
+import type { useScrollState } from "../composables/scroll/useScrollState";
+import { isLocaleNavigation, scrollDownTarget } from "~/utils/navigation";
 
 /** Vue Router history shape; the portfolio restores vertical scrolling only. */
 interface ScrollPosition {

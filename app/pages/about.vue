@@ -33,19 +33,19 @@ usePageSeo(() => t("pages.about.title"), () => t("pages.about.note"));
             </h2>
             <p
                 data-reveal
-                class="max-w-[65ch] text-[15px] leading-[1.75] md:text-[19px]"
+                class="max-w-[65ch] text-15 leading-[1.75] md:text-19"
             >
                 {{ t('pages.about.robotics') }}
             </p>
         </section>
         <section
-            class="section-space pb-20 md:pb-[120px]"
+            class="section-space pb-20 md:pb-30"
             aria-labelledby="contact-heading"
         >
             <h2
                 id="contact-heading"
                 data-reveal
-                class="mb-6 text-[29px] font-semibold tracking-[-0.025em] md:text-[38px]"
+                class="mb-6 text-29 font-semibold tracking-[-0.025em] md:text-38"
             >
                 {{ t('pages.about.contact') }}
             </h2>

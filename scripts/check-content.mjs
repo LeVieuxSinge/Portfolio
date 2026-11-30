@@ -4,11 +4,12 @@ import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
 import { projects, contentRoutes, selectedProjects } from "../shared/data/projects.ts";
-import { capabilityStacks, cvGroups } from "../shared/data/about.ts";
+import { capabilityStacks, cvGroups } from "../app/data/about.ts";
 import { contributionProfiles, navigationItems, profileOrder, site, siteLocales } from "../shared/data/site.ts";
-import { archiveNeighbors, browseArchive, deriveProfiles, normalizeArchiveQuery } from "../shared/utils/catalog.ts";
+import { deriveProfiles } from "../shared/utils/catalog.ts";
+import { archiveNeighbors, browseArchive, normalizeArchiveQuery } from "../app/utils/archive.ts";
 import { entryMessages } from "../app/utils/motion/tokens.ts";
-import { archiveReel } from "../shared/data/reel.ts";
+import { archiveReel } from "../app/data/reel.ts";
 
 /**
  * Enumerate maintained files only; generated output and dependency code are separate checks.
@@ -22,7 +23,7 @@ function filesUnder(root) {
 }
 
 /**
- * Flatten locale leaves without requiring non-empty credits, which are intentionally optional.
+ * Flatten locale leaves in display order for bilingual parity and reference checks.
  * @param {object} value Parsed locale subtree.
  * @param {string} [prefix] Dotted parent namespace.
  * @returns {Record<string, unknown>} Leaf values keyed by full translation path.
@@ -35,8 +36,8 @@ function flatten(value, prefix = "") {
 }
 
 const messages = Object.fromEntries(siteLocales.map(locale => [locale.code, flatten(JSON.parse(fs.readFileSync(`app/locales/${locale.file}`, "utf8")))]));
-const englishKeys = Object.keys(messages.en).sort();
-assert.deepEqual(Object.keys(messages.fr).sort(), englishKeys, "English/French locale keys differ");
+const englishKeys = Object.keys(messages.en);
+assert.deepEqual(Object.keys(messages.fr), englishKeys, "English/French locale keys or order differ");
 
 const usedKeys = new Set();
 const assetPaths = new Set();
@@ -79,7 +80,11 @@ for (const project of projects) {
     if (project.preview) requireAsset(project.preview);
     for (const tag of project.tags) requireKey(`tool.${tag}`);
     for (const tag of Object.keys(project.tagLabels || {})) assert.ok(project.tags.includes(tag), `${project.slug}: label override for an absent tag`);
-    for (const suffix of ["summary", "context", "contribution", "credits"]) requireKey(`${project.contentKey}.${suffix}`);
+    for (const suffix of ["summary", "context", "contribution"]) requireKey(`${project.contentKey}.${suffix}`);
+    if (project.creditsKey) {
+        requireKey(project.creditsKey);
+        for (const locale of siteLocales) assert.ok(messages[locale.code][project.creditsKey].trim(), `${locale.code}: empty credit ${project.creditsKey}`);
+    }
     for (const media of project.media) {
         assert.ok(media.width > 0 && media.height > 0, `${media.src}: invalid intrinsic dimensions`);
         requireAsset(media.src);
@@ -139,8 +144,10 @@ function componentValues(file, name) {
     return values;
 }
 
-const activities = componentValues("app/components/AboutOpening.vue", "activities");
-const motivations = componentValues("app/components/AboutOpening.vue", "motivations");
+const activities = componentValues("app/components/about/AboutOpening.vue", "activities");
+const motivations = componentValues("app/components/about/AboutOpening.vue", "motivations");
+const statements = componentValues("app/components/about/AboutOpening.vue", "statements");
+const creditsKeys = projects.flatMap(project => project.creditsKey ? [project.creditsKey] : []);
 const mediaKeys = projects.flatMap(project => project.media.map(media => media.altKey));
 const linkKeys = projects.flatMap(project => project.links.map(link => link.labelKey));
 const cvKeys = cvGroups.flatMap(group => group.entries.map(entry => entry.titleKey));
@@ -165,12 +172,12 @@ registerTemplate("layouts.navigation.", "item.id", "", navigationItems.map(item 
 registerTemplate("pages.", "key", ".title", ["work", "archive", "about"]);
 registerTemplate("pages.about.activities.", "key", "", activities);
 registerTemplate("pages.about.motivations.", "key", "", motivations);
-for (const suffix of [".title", ".body"]) registerTemplate("pages.about.statements.", "index", suffix, [1, 2, 3]);
+for (const suffix of [".title", ".body"]) registerTemplate("pages.about.statements.", "statement", suffix, statements);
 registerTemplate("pages.about.capabilities.", "capability.profile", "", capabilityStacks.map(capability => capability.profile));
 registerTemplate("pages.about.cvSections.", "group.id", "", cvGroups.map(group => group.id));
 registerTemplate("loading.messages.", "message", "", Array.from({ length: entryMessages.count }, (_, index) => index + 1));
 registerTemplate("", "project.value.contentKey", ".summary", projects.map(project => project.contentKey));
-for (const suffix of [".context", ".contribution", ".credits"]) registerTemplate("", "project.contentKey", suffix, projects.map(project => project.contentKey));
+for (const suffix of [".context", ".contribution"]) registerTemplate("", "project.contentKey", suffix, projects.map(project => project.contentKey));
 
 /**
  * Expand a parsed translation argument, rejecting unknown dynamic wiring instead of skipping it.
@@ -188,7 +195,7 @@ function expressionKeys(expression, source) {
         return dynamicTemplates.get(key);
     }
     const key = expression.getText(source).replace(/\s+/g, "");
-    const propertyKeys = { "media.altKey": mediaKeys, "props.media.altKey": mediaKeys, "link.labelKey": linkKeys, "entry.titleKey": cvKeys };
+    const propertyKeys = { "media.altKey": mediaKeys, "props.media.altKey": mediaKeys, "link.labelKey": linkKeys, "entry.titleKey": cvKeys, "project.creditsKey": creditsKeys };
     assert.ok(Object.hasOwn(propertyKeys, key), `Unresolved translation argument: ${key}`);
     return propertyKeys[key];
 }
@@ -232,10 +239,14 @@ for (const file of appFiles) {
     }
 }
 
+// The prerendered bilingual 404 reads these keys directly from the dictionaries.
+for (const key of ["title", "description", "home"]) requireKey(`pages.error.${key}`);
+assert.deepEqual(englishKeys.filter(key => !usedKeys.has(key)), [], "Unreferenced locale keys");
+
 // Static shell assets supplement catalog paths. Fonts/licenses are conventional
 // module inputs and therefore do not need a direct component import to be retained.
-for (const file of [...appFiles, "shared/data/site.ts", "shared/data/reel.ts", "nuxt.config.ts"]) {
-    for (const match of fs.readFileSync(file, "utf8").matchAll(/['"`]((?:\/(?:images|models|videos|textures|icons|fonts)\/|\/portrait\.webp)[^'"`\s)<>]*)['"`]/g)) requireAsset(match[1]);
+for (const file of [...appFiles, "shared/data/site.ts", "app/data/reel.ts", "nuxt.config.ts"]) {
+    for (const match of fs.readFileSync(file, "utf8").matchAll(/['"`]((?:\/(?:images|models|videos|textures|icons|fonts)\/)[^'"`\s)<>]*)['"`]/g)) requireAsset(match[1]);
 }
 requireAsset(archiveReel.src);
 assert.equal(archiveReel.width / archiveReel.height, 16 / 9);

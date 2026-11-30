@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { contentRoutes, projects } from "../shared/data/projects.ts";
+import { contentRoutes, projects, selectedProjects } from "../shared/data/projects.ts";
 import { site } from "../shared/data/site.ts";
 import { nextSelectedProject, projectPath } from "../shared/utils/catalog.ts";
-import { archiveReel } from "../shared/data/reel.ts";
+import { archiveReel } from "../app/data/reel.ts";
 
 /** Decode the escaped text/attribute forms emitted by Vue SSR without executing generated markup. */
 function decode(value) {
@@ -24,7 +24,9 @@ for (const route of contentRoutes) {
     const file = path.join(output, route, "index.html");
     assert.ok(existsSync(file), `Missing generated route: ${route}`);
     const html = readFileSync(file, "utf8");
-    assert.match(html, /<main\b/, `Missing rendered main: ${route}`);
+    assert.match(html, /<main\b[^>]*\bid="main"[^>]*\btabindex="-1"/, `Missing focusable main: ${route}`);
+    const skipLink = html.match(/<a\b[^>]*\bhref="#main"[^>]*>/);
+    assert.ok(skipLink && skipLink.index < html.indexOf("<header"), `Skip link must precede the header: ${route}`);
     assert.match(html, /<h1\b/, `Missing rendered heading: ${route}`);
     assert.match(html, /data-entry-loader/, `Missing initial loading surface: ${route}`);
     assert.match(html.slice(html.indexOf("data-entry-loader")), /<ol\b[^>]*>[\s\S]*?<li\b/, `Missing first-paint loading sentence: ${route}`);
@@ -55,6 +57,12 @@ for (const route of contentRoutes) {
         assert.ok(!html.includes(archiveReel.src) && !/<video\b/.test(html), `Reel must not preload before opening: ${route}`);
     }
     const slug = route.split("/project/")[1];
+    if (!slug) {
+        for (const property of ["og:image", "twitter:image"]) {
+            assert.equal(metaContent(html, property), site.origin + site.portrait.src, `Incorrect ${property}: ${route}`);
+        }
+        if (route.endsWith("/about")) assert.ok(html.includes(`src="${site.portrait.src}"`), `Missing About portrait: ${route}`);
+    }
     if (slug) {
         const project = projects.find(item => item.slug === slug);
         assert.match(html, /<dt\b[^>]*>\s*Client\s*<\/dt>/, `Missing Client fact: ${route}`);
@@ -71,7 +79,7 @@ for (const route of contentRoutes) {
         }
         assert.ok(!/<video[^>]*\scontrols(?:\s|=|>)/.test(html), `Unexpected video controls: ${route}`);
         if (project.featuredOrder !== undefined) {
-            const next = nextSelectedProject(projects, slug);
+            const next = nextSelectedProject(selectedProjects, slug);
             assert.ok(html.includes(`href="${projectPath(next.slug, route.startsWith("/fr") ? "fr" : "en")}"`), `Missing next selected project: ${route}`);
         }
     }
@@ -84,6 +92,7 @@ for (const route of ["projects", "fr/projects"]) {
 const sitemap = readFileSync(path.join(output, "sitemap.xml"), "utf8");
 
 assert.ok(existsSync(path.join(output, archiveReel.src)), "Missing retained reel in generated output");
+assert.ok(existsSync(path.join(output, site.portrait.src)), "Missing relocated portrait in generated output");
 
 assert.equal((sitemap.match(/<loc>/g) || []).length, 40);
 assert.equal(readFileSync(path.join(output, "CNAME"), "utf8").trim(), "xavierchampoux.com");

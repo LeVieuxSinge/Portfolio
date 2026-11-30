@@ -29,7 +29,7 @@ useHead(() => ({ title: t(missing.value ? "pages.error.title" : "pages.error.fai
         <p class="eyebrow">
             {{ error.statusCode || 500 }}
         </p>
-        <h1 class="display-type max-w-[1100px] text-[clamp(30px,5vw,80px)] [overflow-wrap:anywhere]">
+        <h1 class="display-type max-w-275 error-title [overflow-wrap:anywhere]">
             {{ t(missing ? 'pages.error.title' : 'pages.error.failed') }}
         </h1>
         <p class="max-w-[65ch] text-muted">
@@ -54,3 +54,9 @@ useHead(() => ({ title: t(missing.value ? "pages.error.title" : "pages.error.fai
         /></a>
     </main>
 </template>
+
+<style scoped>
+.error-title {
+    font-size: clamp(30px, 5vw, 80px);
+}
+</style>

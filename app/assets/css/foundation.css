@@ -1,0 +1,92 @@
+/* Semantic design tokens: Paper is the dark background and Ink is the light foreground. Compact layouts end at 700px. */
+@theme static {
+    --color-paper: #111211;
+    --color-surface: #191a19;
+    --color-ink: #eeeee7;
+    --color-muted: #a1a39c;
+    --color-line: #393b36;
+    --color-frontend: rgb(100, 156, 145);
+    --color-uiux: rgb(111, 78, 76);
+    --color-art: rgb(190, 139, 97);
+    --color-programming: rgb(222, 222, 216);
+    --font-display: "Climate Crisis", sans-serif;
+    --font-sans: "Manrope", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+
+    /* Font sizes without implicit line heights. */
+    --text-8: 0.5rem;
+    --text-9: 0.5625rem;
+    --text-10: 0.625rem;
+    --text-11: 0.6875rem;
+    --text-13: 0.8125rem;
+    --text-15: 0.9375rem;
+    --text-17: 1.0625rem;
+    --text-19: 1.1875rem;
+    --text-25: 1.5625rem;
+    --text-26: 1.625rem;
+    --text-29: 1.8125rem;
+    --text-38: 2.375rem;
+    --text-46: 2.875rem;
+
+    --breakpoint-cv-single-column: 18.75rem;
+    --breakpoint-mobile-small: 22.5rem;
+    --breakpoint-md: 43.8125rem;
+}
+
+/* Global document defaults. The measured header height may grow beyond its responsive minimum. */
+@layer base {
+    :root {
+        color-scheme: dark;
+        --gutter: max(56px, 4vw);
+        --header-min-height: 96px;
+        --header-height: 96px;
+    }
+    html {
+        background: var(--color-paper);
+        color: var(--color-ink);
+        scroll-padding-top: calc(var(--header-height) + 24px);
+    }
+    * {
+        scrollbar-width: none;
+    }
+    *::-webkit-scrollbar {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+    body {
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.65;
+    }
+    h1, h2, h3, h4 {
+        line-height: 1.2;
+    }
+    button, a, select {
+        -webkit-tap-highlight-color: transparent;
+    }
+    button, select {
+        cursor: pointer;
+    }
+    a:focus-visible, button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 5px;
+    }
+    button:disabled {
+        cursor: default;
+    }
+    ::selection {
+        color: var(--color-paper);
+        background: var(--color-ink);
+    }
+    @media (max-width: 700px) {
+        :root {
+            --gutter: 20px;
+            --header-min-height: 84px;
+            --header-height: 84px;
+        }
+        body {
+            font-size: 15px;
+        }
+    }
+}

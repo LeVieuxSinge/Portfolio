@@ -1,0 +1,151 @@
+/* Shared layout/type primitives; display-type preserves Climate Crisis’s retained YEAR 1979 axis. */
+@utility page-gutter {
+    padding-inline: var(--gutter);
+}
+@utility section-space {
+    margin-top: 160px;
+    @media (max-width: 700px) {
+        margin-top: 80px;
+    }
+}
+@utility display-type {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-variation-settings: "YEAR" 1979;
+    font-synthesis: none;
+    font-kerning: none;
+    letter-spacing: 0.012em;
+    line-height: 1.13;
+}
+@utility eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+@utility section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.8;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 22px;
+    margin-bottom: 45px;
+}
+@utility badge-shell {
+    display: inline-flex;
+    max-width: 100%;
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    font-family: var(--font-mono);
+    line-height: 1.5;
+}
+/* Shared stacking order: content/preview → cover → menu → header → loader → cursor/noise → tooltip/skip link. */
+@utility z-project-preview {
+    z-index: 30;
+}
+@utility z-page-cover {
+    z-index: 45;
+}
+@utility z-overlay-ui {
+    z-index: 50;
+}
+@utility z-site-header {
+    z-index: 55;
+}
+@utility z-entry-loader {
+    z-index: 60;
+}
+@utility z-animated-noise {
+    z-index: 70;
+}
+@utility z-custom-cursor {
+    z-index: 65;
+}
+/* Media dialogs cover the shared header, noise, and custom cursor while native controls own interaction. */
+@utility z-media-overlay {
+    z-index: 75;
+}
+
+@layer components {
+    /* ActionLink variants share a 44px target; contact line height preserves the original compact mobile rhythm. */
+    .action-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 20px;
+        min-height: 44px;
+        max-width: 100%;
+        width: fit-content;
+        padding-bottom: 9px;
+        font-size: 25px;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+    .action-link::after {
+        content: "";
+        position: absolute;
+        bottom: 4px;
+        inset-inline: 0;
+        height: 1px;
+        background: currentColor;
+    }
+    .action-link:hover::after, .action-link:focus-visible::after {
+        animation: underline-cycle 480ms ease both;
+    }
+    .action-link--small {
+        font-size: 13px;
+        font-weight: 500;
+        gap: 14px;
+    }
+    .action-link--contact {
+        line-height: calc(20 / 14);
+    }
+    .action-link--secondary::after {
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 240ms ease;
+    }
+    .action-link--secondary:hover::after, .action-link--secondary:focus-visible::after {
+        animation: none;
+        transform: scaleX(1);
+    }
+    @media (max-width: 700px) {
+        .action-link {
+            font-size: 23px;
+        }
+        .action-link--small {
+            font-size: 13px;
+        }
+        .action-link--contact {
+            font-size: 14px;
+        }
+    }
+}
+
+/* Retract toward the right, then redraw from the left without moving the link’s hit area. */
+@keyframes underline-cycle {
+    0% {
+        transform: scaleX(1);
+        transform-origin: right;
+    }
+    45% {
+        transform: scaleX(0);
+        transform-origin: right;
+    }
+    46% {
+        transform-origin: left;
+    }
+    100% {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .action-link--secondary::after {
+        transform: scaleX(1);
+    }
+}

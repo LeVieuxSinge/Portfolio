@@ -11,6 +11,7 @@ const reduced = usePreferredReducedMotion();
 const mounted = useMounted();
 
 const entryPending = computed(() => mounted.value && isLoading.value);
+const contentBlocked = computed(() => blockingOverlayOpen.value || entryPending.value || pageCovered.value);
 
 useHead({ noscript: [{ innerHTML: "<style>[data-entry-loader]{display:none!important}</style>" }] });
 
@@ -26,15 +27,16 @@ onMounted(() => complete("shell"));
 <template>
     <TooltipProvider :delay-duration="250">
         <NuxtRouteAnnouncer />
+        <a
+            href="#main"
+            :inert="contentBlocked || undefined"
+            class="fixed top-2 left-2 z-90 -translate-y-24 bg-ink px-4 py-3 text-paper focus:translate-y-0"
+        >{{ t('layouts.skipToContent') }}</a>
         <SiteHeader :blocked="entryPending || pageCovered || reelOpen" />
         <div
-            :inert="blockingOverlayOpen || entryPending || pageCovered || undefined"
+            :inert="contentBlocked || undefined"
             :aria-busy="entryPending || undefined"
         >
-            <a
-                href="#main"
-                class="fixed top-2 left-2 z-[90] -translate-y-24 bg-ink px-4 py-3 text-paper focus:translate-y-0"
-            >{{ t('layouts.skipToContent') }}</a>
             <div class="min-h-svh pt-(--header-height)">
                 <NuxtPage />
             </div>

@@ -1,5 +1,5 @@
 import type { Project, ProjectRecord } from "../types/portfolio.ts";
-import { deriveProfiles } from "../utils/catalog.ts";
+import { deriveProfiles, projectPath } from "../utils/catalog.ts";
 import { localizedPath } from "../utils/navigation.ts";
 import { siteLocales, navigationItems } from "./site.ts";
 import amb from "./projects/amb.ts";
@@ -33,5 +33,5 @@ export const selectedProjects = projects.filter(project => project.featuredOrder
 /** Forty English/French content paths shared by prerendering, sitemap, and verification. */
 export const contentRoutes = siteLocales.flatMap(({ code }) => [
     ...navigationItems.map(item => localizedPath(item.path, code)),
-    ...projects.map(project => localizedPath("/project/" + project.slug, code)),
+    ...projects.map(project => projectPath(project.slug, code)),
 ]);

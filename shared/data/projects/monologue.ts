@@ -60,4 +60,5 @@ export default {
     links: [],
 
     contentKey: "pages.project.items.monologue",
+    creditsKey: "pages.project.items.monologue.credits",
 } satisfies ProjectRecord;

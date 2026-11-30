@@ -103,4 +103,5 @@ export default {
     links: [],
 
     contentKey: "pages.project.items.schluter",
+    creditsKey: "pages.project.items.schluter.credits",
 } satisfies ProjectRecord;

@@ -82,4 +82,5 @@ export default {
     ],
 
     contentKey: "pages.project.items.ecd",
+    creditsKey: "pages.project.items.ecd.credits",
 } satisfies ProjectRecord;

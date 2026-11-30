@@ -95,4 +95,5 @@ export default {
     ],
 
     contentKey: "pages.project.items.simona",
+    creditsKey: "pages.project.items.simona.credits",
 } satisfies ProjectRecord;

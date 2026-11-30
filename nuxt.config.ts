@@ -8,6 +8,7 @@ import french from "./app/locales/fr.json";
 export default defineNuxtConfig({
     modules: ["@nuxt/eslint", "@nuxt/fonts", "@nuxt/icon", "@nuxtjs/i18n", "@vueuse/nuxt"],
     ssr: true,
+    imports: { dirs: ["composables/*/index.ts"] },
     devtools: { enabled: false },
     app: {
         head: {
@@ -68,7 +69,7 @@ export default defineNuxtConfig({
         "build:manifest"(manifest) {
             // Keep Home's renderer on demand and let Draco request only its configured decoder files.
             for (const [source, asset] of Object.entries(manifest)) {
-                if (/(^|\/)utils\/home-model\.ts$/.test(source) || /^draco_(decoder|wasm_wrapper)\./.test(asset.file)) {
+                if (/(^|\/)utils\/home-model\/index\.ts$/.test(source) || /^draco_(decoder|wasm_wrapper)\./.test(asset.file)) {
                     asset.prefetch = false;
                     asset.preload = false;
                 }
@@ -101,7 +102,6 @@ export default defineNuxtConfig({
         // Scan and bundle used glyphs at build time; never depend on an icon API at runtime.
         provider: "none",
         cssLayer: "base",
-        clientBundle: { scan: true, includeCustomCollections: true },
-        customCollections: [{ prefix: "console", dir: "./app/assets/icons" }],
+        clientBundle: { scan: true },
     },
 });

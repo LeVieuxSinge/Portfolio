@@ -24,10 +24,10 @@ usePageSeo(() => t("pages.work.title"), () => t("pages.work.note"));
             variant="work"
             :label="t('pages.work.listLabel')"
         />
-        <section class="section-space flex flex-col justify-between gap-10 pb-20 md:flex-row md:items-end md:gap-[50px] md:pb-[110px]">
+        <section class="section-space flex flex-col justify-between gap-10 pb-20 md:flex-row md:items-end md:gap-12.5 md:pb-27.5">
             <h2
                 data-reveal
-                class="max-w-[500px] text-[29px] leading-tight font-semibold tracking-[-0.035em] md:text-[38px]"
+                class="max-w-125 text-29 leading-tight font-semibold tracking-[-0.035em] md:text-38"
             >
                 {{ t('pages.work.invitation') }}
             </h2>

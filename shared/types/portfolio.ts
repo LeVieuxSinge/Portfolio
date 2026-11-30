@@ -74,52 +74,11 @@ export interface Project {
         /** Retained absolute destination; factual/link review belongs to the owner. */
         url: string;
     }[];
-    /** Base key for summary, context, contribution, credits, and link/media copy. */
+    /** Base key for summary, context, contribution, and link/media copy. */
     contentKey: string;
+    /** Optional bilingual attribution printed with the contribution. */
+    creditsKey?: string;
 }
 
 /** Authored facts exclude the canonical profiles derived from contribution roles. */
 export type ProjectRecord = Omit<Project, "profiles">;
-
-/** Authored CV facts; translated titles are referenced rather than duplicated. */
-export interface CvEntry {
-    /** Stable identifier within its CV category. */
-    id: string;
-    /** Authored display range; kept as text rather than parsed or inferred. */
-    dates: string;
-    /** Canonical proper name of the institution/company/event. */
-    organization: string;
-    /** Explicit localized proper names where the existing content supplies them. */
-    organizationLabels?: Partial<Record<Locale, string>>;
-    /** Optional display location, with original spelling retained. */
-    location?: string;
-    /** Bilingual role/qualification/participation label. */
-    titleKey: string;
-}
-
-/** One of the five ordered CV categories rendered by About. */
-export interface CvGroup {
-    /** Category key also used under `pages.about.cvSections`. */
-    id: "experiences" | "education" | "awards" | "teaching" | "publicPresence";
-    /** Authored display order; entries are not automatically date-sorted. */
-    entries: readonly CvEntry[];
-}
-
-/** Canonical Archive sort query values. Ties always use stable slug order. */
-export type ArchiveSort = "newest" | "oldest" | "title";
-
-/** Normalized browsing context shared by Archive, project links, and neighbors. */
-export interface ArchiveState {
-    /** Empty string means all profiles; contribution-role aliases normalize here. */
-    role: ProfileId | "";
-    /** Missing/invalid query input resolves to `newest`. */
-    sort: ArchiveSort;
-}
-
-/** A typed controlled-dropdown choice; only supplied values may be emitted. */
-export interface SelectOption<T extends string> {
-    /** Canonical URL/control value, independent of the translated label. */
-    value: T;
-    /** Current-language text displayed by both trigger and menu item. */
-    label: string;
-}

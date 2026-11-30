@@ -105,4 +105,5 @@ export default {
     ],
 
     contentKey: "pages.project.items.feltkutur",
+    creditsKey: "pages.project.items.feltkutur.credits",
 } satisfies ProjectRecord;

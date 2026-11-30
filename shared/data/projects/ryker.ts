@@ -92,4 +92,5 @@ export default {
     links: [],
 
     contentKey: "pages.project.items.ryker",
+    creditsKey: "pages.project.items.ryker.credits",
 } satisfies ProjectRecord;

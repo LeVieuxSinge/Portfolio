@@ -75,4 +75,5 @@ export default {
     ],
 
     contentKey: "pages.project.items.bromont",
+    creditsKey: "pages.project.items.bromont.credits",
 } satisfies ProjectRecord;

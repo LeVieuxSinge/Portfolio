@@ -1,43 +1,4 @@
 {
-    "components": {
-        "home": {
-            "intro": {
-                "role": {}
-            }
-        },
-        "media": {
-            "play": "Play",
-            "pause": "Pause video",
-            "playVideo": "Play video",
-            "hint": "Play / pause video",
-            "unavailable": "This media could not be loaded.",
-            "retry": "Retry"
-        },
-        "scroll": {
-            "down": "Scroll down",
-            "up": "Scroll to top"
-        }
-    },
-    "layouts": {
-        "descriptor": "Design. Connect. Automate. Create",
-        "homeLabel": "Xavier Champoux — Home",
-        "switchLanguage": "Switch to French",
-        "headerControls": "Language and menu",
-        "mainNavigation": "Main navigation",
-        "menuDescription": "Explore Home, Work, Archive, and About.",
-        "openMenu": "Open menu",
-        "closeMenu": "Close menu",
-        "menu": "Menu",
-        "close": "Close",
-        "madeWith": "Made with curiosity.",
-        "skipToContent": "Skip to content",
-        "navigation": {
-            "home": "Home",
-            "work": "Work",
-            "archive": "Archive",
-            "about": "About"
-        }
-    },
     "loading": {
         "messages": {
             "1": "Loading a blind monk and other champions",
@@ -60,111 +21,29 @@
         "preparing": "Preparing the page",
         "readiness": "Page readiness"
     },
-    "pages": {
-        "about": {
-            "cv": {
-                "awards": {
-                    "arts": {
-                        "title": "\"Most Outstanding Project\""
-                    },
-                    "fofa": {
-                        "title": "Entrance Scholarship FOFA"
-                    }
-                },
-                "education": {
-                    "arts": {
-                        "title": "DEC Visual and Media Arts"
-                    },
-                    "computationArts": {
-                        "title": "BFA Computation Arts"
-                    }
-                },
-                "experiences": {
-                    "pixistudio": {
-                        "title": "Interactive 3D Artist"
-                    },
-                    "retiredAssociation": {
-                        "title": "Website Developer"
-                    }
-                },
-                "publicPresence": {
-                    "chinaCanadaVR": {
-                        "title": "Guest Speaker"
-                    },
-                    "forumLaval": {
-                        "title": "Pixistudio Representative"
-                    },
-                    "nousTv": {
-                        "title": "Guest Speaker"
-                    },
-                    "siggraph": {
-                        "title": "Attendee"
-                    }
-                },
-                "teaching": {
-                    "pixistudio": {
-                        "title": "Blender Training"
-                    }
-                }
-            },
-            "title": "About",
-            "note": "A little about who I am, what drives me and what's next.",
-            "chapter": "A little about me",
-            "statements": {
-                "1": {
-                    "title": "Somewhere between art & technology.",
-                    "body": "That’s where I like to be: moving between the two, learning their languages and building bridges."
-                },
-                "2": {
-                    "title": "Got problems? Call me.",
-                    "body": "I love solving problems. And if I can automate something along the way, even better. Repeating myself is not my favorite hobby."
-                },
-                "3": {
-                    "title": "Always learning. Usually tinkering.",
-                    "body": "Outside of work, I build indie games on my own and follow my curiosity through technology, finance and learning new things in general. The project list tends to grow faster than it shrinks."
-                }
-            },
-            "whatIdo": "What I do",
-            "whatMotivates": "What motivates me",
-            "activities": {
-                "web": "Web Development",
-                "graphics": "3D & Real-time Graphics",
-                "design": "UI/UX Design",
-                "games": "Game Design & Development",
-                "tools": "Tools & Pipelines"
-            },
-            "motivations": {
-                "procedural": "Procedural",
-                "automation": "Automation",
-                "simulation": "Simulation",
-                "optimization": "Optimization",
-                "aesthetics": "Aesthetics",
-                "organization": "Organization"
-            },
-            "profilesTitle": "Four profiles. One curious mind.",
-            "capabilities": {
-                "frontend": "Responsive interfaces, web tools and interactive 3D experiences. Structure, motion and performance, working together.",
-                "uiux": "Clear flows, thoughtful systems and useful details. Aesthetics and organization belong in the same conversation.",
-                "art": "Real-time graphics, procedural work, simulation and optimization. Making art and technology speak the same language.",
-                "programming": "Games, tools and pipelines. Solving problems and automating repetitive work whenever possible."
-            },
-            "stack": "Development stack",
-            "cvTitle": "CV / A few milestones",
-            "cvSections": {
-                "experiences": "Professional Experiences",
-                "education": "Education",
-                "awards": "Awards",
-                "teaching": "Teaching",
-                "publicPresence": "Speaking & Events"
-            },
-            "lookingAhead": "Looking ahead",
-            "robotics": "Industrial robotics and automation are a direction I’d love to explore: another way to bring code, systems and the physical world together.",
-            "contact": "Let’s make something."
+    "layouts": {
+        "skipToContent": "Skip to content",
+        "homeLabel": "Xavier Champoux — Home",
+        "descriptor": "Design. Connect. Automate. Create",
+        "headerControls": "Language and menu",
+        "switchLanguage": "Switch to French",
+        "openMenu": "Open menu",
+        "closeMenu": "Close menu",
+        "menu": "Menu",
+        "close": "Close",
+        "mainNavigation": "Main navigation",
+        "menuDescription": "Explore Home, Work, Archive, and About.",
+        "navigation": {
+            "home": "Home",
+            "work": "Work",
+            "archive": "Archive",
+            "about": "About"
         },
+        "madeWith": "Made with curiosity."
+    },
+    "pages": {
         "home": {
             "title": "Portfolio",
-            "introduction": "I bring design, code and real-time experiences together. Curiosity does the rest.",
-            "explore": "Continue exploring",
             "device": {
                 "controls": "3D device controls",
                 "power": "Power switch",
@@ -189,7 +68,9 @@
                 "slider": "Slider, use the arrow keys to change particle hue",
                 "sound": "Sound knob, use the arrow keys to change wave amplitude",
                 "speed": "Speed knob, use the arrow keys to change wave speed and frequency"
-            }
+            },
+            "introduction": "I bring design, code and real-time experiences together. Curiosity does the rest.",
+            "explore": "Continue exploring"
         },
         "work": {
             "title": "Work",
@@ -201,152 +82,141 @@
         "archive": {
             "title": "Archive",
             "note": "Experiments, explorations and other things I’ve made along the way.",
-            "listLabel": "Archived projects",
-            "filterLabel": "Filter by profile",
-            "sortLabel": "Sort projects",
-            "all": "All profiles",
-            "sort": "Sort",
-            "newest": "Newest first",
-            "oldest": "Oldest first",
-            "byTitle": "Title",
-            "empty": "No projects match this profile.",
-            "results": "{count} projects",
             "reel": {
                 "open": "Watch the 2020 reel",
                 "title": "2020 reel",
                 "description": "Watch the 2020 reel with sound. Playback and volume controls are available in the player."
-            }
+            },
+            "filterLabel": "Filter by profile",
+            "all": "All profiles",
+            "sortLabel": "Sort projects",
+            "sort": "Sort",
+            "newest": "Newest first",
+            "oldest": "Oldest first",
+            "byTitle": "Title",
+            "results": "{count} projects",
+            "listLabel": "Archived projects",
+            "empty": "No projects match this profile."
+        },
+        "about": {
+            "title": "About",
+            "note": "A little about who I am, what drives me and what's next.",
+            "whatIDoHeading": "What I do",
+            "activities": {
+                "web": "Web Development",
+                "graphics": "3D & Real-time Graphics",
+                "design": "UI/UX Design",
+                "games": "Game Design & Development",
+                "tools": "Tools & Pipelines"
+            },
+            "whatMotivates": "What motivates me",
+            "motivations": {
+                "procedural": "Procedural",
+                "automation": "Automation",
+                "simulation": "Simulation",
+                "optimization": "Optimization",
+                "aesthetics": "Aesthetics",
+                "organization": "Organization"
+            },
+            "chapter": "A little about me",
+            "statements": {
+                "artAndTechnology": {
+                    "title": "Somewhere between art & technology.",
+                    "body": "That’s where I like to be: moving between the two, learning their languages and building bridges."
+                },
+                "problemSolving": {
+                    "title": "Got problems? Call me.",
+                    "body": "I love solving problems. And if I can automate something along the way, even better. Repeating myself is not my favorite hobby."
+                },
+                "continuousLearning": {
+                    "title": "Always learning. Usually tinkering.",
+                    "body": "Outside of work, I build indie games on my own and follow my curiosity through technology, finance and learning new things in general. The project list tends to grow faster than it shrinks."
+                }
+            },
+            "profilesTitle": "Four profiles. One curious mind.",
+            "capabilities": {
+                "frontend": "Responsive interfaces, web tools and interactive 3D experiences. Structure, motion and performance, working together.",
+                "uiux": "Clear flows, thoughtful systems and useful details. Aesthetics and organization belong in the same conversation.",
+                "art": "Real-time graphics, procedural work, simulation and optimization. Making art and technology speak the same language.",
+                "programming": "Games, tools and pipelines. Solving problems and automating repetitive work whenever possible."
+            },
+            "stack": "Development stack",
+            "cvTitle": "CV / A few milestones",
+            "cvSections": {
+                "experiences": "Professional Experiences",
+                "teaching": "Teaching",
+                "education": "Education",
+                "awards": "Awards",
+                "publicPresence": "Speaking & Events"
+            },
+            "cv": {
+                "experiences": {
+                    "pixistudio": {
+                        "title": "Interactive 3D Artist"
+                    },
+                    "retiredAssociation": {
+                        "title": "Website Developer"
+                    }
+                },
+                "teaching": {
+                    "pixistudio": {
+                        "title": "Blender Training"
+                    }
+                },
+                "education": {
+                    "computationArts": {
+                        "title": "BFA Computation Arts"
+                    },
+                    "arts": {
+                        "title": "DEC Visual and Media Arts"
+                    }
+                },
+                "awards": {
+                    "fofa": {
+                        "title": "Entrance Scholarship FOFA"
+                    },
+                    "arts": {
+                        "title": "\"Most Outstanding Project\""
+                    }
+                },
+                "publicPresence": {
+                    "forumLaval": {
+                        "title": "Pixistudio Representative"
+                    },
+                    "siggraph": {
+                        "title": "Attendee"
+                    },
+                    "chinaCanadaVR": {
+                        "title": "Guest Speaker"
+                    },
+                    "nousTv": {
+                        "title": "Guest Speaker"
+                    }
+                }
+            },
+            "lookingAhead": "Looking ahead",
+            "robotics": "Industrial robotics and automation are a direction I’d love to explore: another way to bring code, systems and the physical world together.",
+            "contact": "Let’s make something."
         },
         "project": {
             "selected": "Selected work",
             "archived": "Archive project",
-            "project": "Project",
+            "label": "Project",
             "client": "Client",
             "role": "Role",
             "tags": "Tags",
             "year": "Year",
             "context": "The project",
             "contribution": "My contribution",
+            "selectedNavigation": "More selected projects",
             "more": "More ideas to explore.",
             "back": "Back to Work",
+            "neighbors": "Adjacent archive projects",
             "previous": "Previous project",
             "next": "Next project",
-            "neighbors": "Adjacent archive projects",
-            "selectedNavigation": "More selected projects",
             "items": {
-                "amb": {
-                    "summary": "A tile-layout configurator for commercial flooring.",
-                    "context": "An interactive web experience co-developed at Pixistudio for American Biltrite. Users can arrange flooring tiles, customize their designs, and sign in to save their configurations.",
-                    "contribution": "I worked on the UI/UX design and frontend development: building the Vue interface, supporting mobile devices, and implementing localization.",
-                    "credits": "Created with the Pixistudio team.",
-                    "links": {
-                        "0": "Live (French)",
-                        "1": "Live (English)"
-                    },
-                    "media": {
-                        "0": "American Biltrite flooring configurator interface — video 1",
-                        "1": "American Biltrite flooring configurator interface — view 2",
-                        "2": "American Biltrite flooring configurator interface — view 3",
-                        "3": "American Biltrite flooring configurator interface — view 4",
-                        "4": "American Biltrite flooring configurator interface — view 5",
-                        "5": "American Biltrite flooring configurator interface — view 6",
-                        "6": "American Biltrite flooring configurator interface — view 7"
-                    }
-                },
-                "amie": {
-                    "summary": "An interactive artwork that turns outfit colors into abstract environments.",
-                    "context": "Amie generates a real-time 3D environment from a visitor’s visual appearance. A custom C++ video tool identifies the colors of their outfit and their relative prominence, giving each person a different result in Unreal Engine.",
-                    "contribution": "I developed the interactive artwork, combining 3D environments in Unreal Engine with the custom C++ color-analysis tool. The project was presented at my Cégep’s final exhibition.",
-                    "credits": "",
-                    "links": {},
-                    "media": {
-                        "0": "Abstract 3D environment generated by Amie — video 1",
-                        "1": "Abstract 3D environment generated by Amie — view 2",
-                        "2": "Abstract 3D environment generated by Amie — view 3",
-                        "3": "Abstract 3D environment generated by Amie — view 4",
-                        "4": "Abstract 3D environment generated by Amie — view 5",
-                        "5": "Abstract 3D environment generated by Amie — view 6",
-                        "6": "Abstract 3D environment generated by Amie — view 7",
-                        "7": "Abstract 3D environment generated by Amie — view 8",
-                        "8": "Abstract 3D environment generated by Amie — view 9",
-                        "9": "Abstract 3D environment generated by Amie — view 10",
-                        "10": "Abstract 3D environment generated by Amie — view 11",
-                        "11": "Abstract 3D environment generated by Amie — view 12"
-                    }
-                },
-                "bromont": {
-                    "summary": "A real-time 3D map for exploring Bromont’s ski slopes.",
-                    "context": "An interactive mountain map co-developed with the Pixistudio team for Bromont. Visitors can manipulate the 3D resort map and find information about its slopes and different areas.",
-                    "contribution": "I worked on 3D integration, frontend development, and interface design: assembling the interactive map in Sketchfab and creating a responsive Vue interface for desktop and mobile.",
-                    "credits": "Created with the Pixistudio team.",
-                    "links": {
-                        "0": "Live experience"
-                    },
-                    "media": {
-                        "0": "Bromont interactive mountain map — video 1",
-                        "1": "Bromont interactive mountain map — view 2",
-                        "2": "Bromont interactive mountain map — view 3",
-                        "3": "Bromont interactive mountain map — view 4",
-                        "4": "Bromont interactive mountain map — view 5",
-                        "5": "Bromont interactive mountain map — view 6"
-                    }
-                },
-                "cloner": {
-                    "summary": "A personal spaceship study in hard-surface modeling.",
-                    "context": "Cloner is a personal spaceship design created during the pandemic. It was a way to explore new visual directions and refine my 3D practice, from detailed forms to the final composition.",
-                    "contribution": "I designed, modeled, and rendered the spaceship in Blender, using hard-surface and subdivision modeling and experimenting with composition and lighting.",
-                    "credits": "",
-                    "links": {},
-                    "media": {
-                        "0": "Cloner spaceship model and render — video 1",
-                        "1": "Cloner spaceship model and render — view 2",
-                        "2": "Cloner spaceship model and render — view 3",
-                        "3": "Cloner spaceship model and render — view 4",
-                        "4": "Cloner spaceship model and render — view 5",
-                        "5": "Cloner spaceship model and render — view 6"
-                    }
-                },
-                "cyberblade": {
-                    "summary": "Three tiers of stylized swords, built as real-time game assets.",
-                    "context": "Cyberblade explores how visual complexity can communicate a hierarchy of power. The sword design evolves through three tiers, with each version developed as an asset for Unreal Engine.",
-                    "contribution": "I designed, modeled, retopologized, and rendered the swords in Blender, then created their textures in Substance Painter for use in Unreal Engine.",
-                    "credits": "",
-                    "links": {},
-                    "media": {
-                        "0": "Cyberblade sword design and game-asset render — video 1",
-                        "1": "Cyberblade sword design and game-asset render — view 2",
-                        "2": "Cyberblade sword design and game-asset render — view 3",
-                        "3": "Cyberblade sword design and game-asset render — view 4",
-                        "4": "Cyberblade sword design and game-asset render — view 5",
-                        "5": "Cyberblade sword design and game-asset render — view 6",
-                        "6": "Cyberblade sword design and game-asset render — view 7",
-                        "7": "Cyberblade sword design and game-asset render — view 8",
-                        "8": "Cyberblade sword design and game-asset render — view 9"
-                    }
-                },
-                "ecd": {
-                    "summary": "A 3D configurator for customizing restored classic cars.",
-                    "context": "A 3D configurator co-developed with the Pixistudio team for ECD. Users customize classic cars with different colors and materials. URL-based configurations and a quote summary help carry those choices forward.",
-                    "contribution": "I worked on UI/UX design and frontend development, including the Vue interface and mobile support. ECD’s team created the 3D models.",
-                    "credits": "Created with the Pixistudio team. 3D models by ECD’s team.",
-                    "links": {
-                        "0": "Live experience"
-                    },
-                    "media": {
-                        "0": "ECD classic-car configurator interface — video 1",
-                        "1": "ECD classic-car configurator interface — view 2",
-                        "2": "ECD classic-car configurator interface — view 3",
-                        "3": "ECD classic-car configurator interface — view 4",
-                        "4": "ECD classic-car configurator interface — view 5",
-                        "5": "ECD classic-car configurator interface — view 6",
-                        "6": "ECD classic-car configurator interface — view 7"
-                    }
-                },
                 "feltkutur": {
                     "summary": "A 3D configurator for shaping spaces with felt.",
-                    "context": "A 3D configurator co-developed with the Pixistudio team for Feltkutur. Arrange felt products and complementary elements in a custom space, with multiselection, an adaptive properties panel, a tile editor, and PDF generation.",
-                    "contribution": "I worked on UI/UX design and frontend development: the Nuxt interface, Three.js integration, mobile support, and localization.",
-                    "credits": "Created with the Pixistudio team.",
                     "links": {
                         "0": "Live experience"
                     },
@@ -361,76 +231,13 @@
                         "7": "Feltkutur felt-product configurator interface — view 8",
                         "8": "Feltkutur felt-product configurator interface — view 9",
                         "9": "Feltkutur felt-product configurator interface — view 10"
-                    }
-                },
-                "grownshrink": {
-                    "summary": "A puzzle-game prototype built around growing and shrinking.",
-                    "context": "GrowNShrink is a small Unity game prototype. Changing size becomes a way to solve puzzles, providing a playground for testing gameplay ideas.",
-                    "contribution": "I developed the prototype while learning Unity and C#, experimenting with the growing and shrinking mechanic and its puzzle possibilities.",
-                    "credits": "",
-                    "links": {},
-                    "media": {
-                        "0": "GrowNShrink puzzle-game prototype — video 1",
-                        "1": "GrowNShrink puzzle-game prototype — view 2",
-                        "2": "GrowNShrink puzzle-game prototype — view 3",
-                        "3": "GrowNShrink puzzle-game prototype — view 4"
-                    }
-                },
-                "identity": {
-                    "summary": "Research and short animations about compelling visual effects.",
-                    "context": "Identity asks what makes a digital visual effect compelling in narrative cinema. The research focuses on three ideas: subtlety, immersion, and cognitive dissonance, illustrated through three short animations.",
-                    "contribution": "I developed the research and created the accompanying animations in Blender and Houdini, using each to explore one of the three themes.",
-                    "credits": "",
-                    "links": {},
-                    "media": {
-                        "0": "Identity visual-effects research animation and render — video 1",
-                        "1": "Identity visual-effects research animation and render — video 2",
-                        "2": "Identity visual-effects research animation and render — video 3",
-                        "3": "Identity visual-effects research animation and render — video 4",
-                        "4": "Identity visual-effects research animation and render — view 5",
-                        "5": "Identity visual-effects research animation and render — view 6",
-                        "6": "Identity visual-effects research animation and render — view 7",
-                        "7": "Identity visual-effects research animation and render — view 8",
-                        "8": "Identity visual-effects research animation and render — view 9"
-                    }
-                },
-                "living-typo": {
-                    "summary": "A generative experiment in how a visual language might evolve.",
-                    "context": "Living Typo explores the relationship between language and generative art. Simple behaviors and rules create an organic language-development process, offering a glimpse of an evolving artificial language.",
-                    "contribution": "I programmed the generative experiment. The repository documents more of the thinking and process behind the project.",
-                    "credits": "",
-                    "links": {
-                        "0": "Demo",
-                        "1": "GitHub"
                     },
-                    "media": {
-                        "0": "Living Typo generative typography experiment — video 1",
-                        "1": "Living Typo generative typography experiment — view 2",
-                        "2": "Living Typo generative typography experiment — view 3",
-                        "3": "Living Typo generative typography experiment — view 4",
-                        "4": "Living Typo generative typography experiment — view 5"
-                    }
-                },
-                "monologue": {
-                    "summary": "A Blender animation inspired by the Tears in the Rain monologue.",
-                    "context": "Monologue is an animated interpretation of Rutger Hauer’s Tears in the Rain monologue from Blade Runner. The original head design comes from Roman Semenenko’s collection.",
-                    "contribution": "I created the sculpt, retopology, textures, animation, and final render in Blender, working from the credited head design.",
-                    "credits": "Original head design: Roman Semenenko. Monologue performed by Rutger Hauer in Blade Runner.",
-                    "links": {},
-                    "media": {
-                        "0": "Monologue animated head study and render — video 1",
-                        "1": "Monologue animated head study and render — video 2",
-                        "2": "Monologue animated head study and render — view 3",
-                        "3": "Monologue animated head study and render — view 4",
-                        "4": "Monologue animated head study and render — view 5"
-                    }
+                    "context": "A 3D configurator co-developed with the Pixistudio team for Feltkutur. Arrange felt products and complementary elements in a custom space, with multiselection, an adaptive properties panel, a tile editor, and PDF generation.",
+                    "contribution": "I worked on UI/UX design and frontend development: the Nuxt interface, Three.js integration, mobile support, and localization.",
+                    "credits": "Created with the Pixistudio team."
                 },
                 "ryker": {
                     "summary": "A fresh approach to configuring a Can-Am Ryker.",
-                    "context": "A proof of concept co-developed at Pixistudio to explore a more dynamic approach to 3D configuration. The experience combines dynamic pricing, an animated entry and loading sequence, and detailed configuration logic.",
-                    "contribution": "I worked on UI/UX design and frontend development: building the Vue interface, integrating the 3D model, and supporting mobile devices.",
-                    "credits": "Created with the Pixistudio team.",
-                    "links": {},
                     "media": {
                         "0": "Ryker interactive vehicle configurator interface — video 1",
                         "1": "Ryker interactive vehicle configurator interface — view 2",
@@ -441,14 +248,13 @@
                         "6": "Ryker interactive vehicle configurator interface — view 7",
                         "7": "Ryker interactive vehicle configurator interface — view 8",
                         "8": "Ryker interactive vehicle configurator interface — view 9"
-                    }
+                    },
+                    "context": "A proof of concept co-developed at Pixistudio to explore a more dynamic approach to 3D configuration. The experience combines dynamic pricing, an animated entry and loading sequence, and detailed configuration logic.",
+                    "contribution": "I worked on UI/UX design and frontend development: building the Vue interface, integrating the 3D model, and supporting mobile devices.",
+                    "credits": "Created with the Pixistudio team."
                 },
                 "schluter": {
                     "summary": "An interactive showroom that makes hidden layers visible.",
-                    "context": "An interactive experience co-developed with the Pixistudio team for Schluter’s showrooms. A real-time bathroom scene compares the company’s products with traditional methods, using high-quality rendering, x-ray visualization, and high-resolution captures.",
-                    "contribution": "I integrated the 3D models and shaders and created the experience logic and UI/UX in Unreal Engine 4. The work combines level creation, Blueprint programming, and real-time graphics.",
-                    "credits": "Created with the Pixistudio team.",
-                    "links": {},
                     "media": {
                         "0": "Schluter real-time bathroom showroom visualization — video 1",
                         "1": "Schluter real-time bathroom showroom visualization — view 2",
@@ -460,13 +266,13 @@
                         "7": "Schluter real-time bathroom showroom visualization — view 8",
                         "8": "Schluter real-time bathroom showroom visualization — view 9",
                         "9": "Schluter real-time bathroom showroom visualization — view 10"
-                    }
+                    },
+                    "context": "An interactive experience co-developed with the Pixistudio team for Schluter’s showrooms. A real-time bathroom scene compares the company’s products with traditional methods, using high-quality rendering, x-ray visualization, and high-resolution captures.",
+                    "contribution": "I integrated the 3D models and shaders and created the experience logic and UI/UX in Unreal Engine 4. The work combines level creation, Blueprint programming, and real-time graphics.",
+                    "credits": "Created with the Pixistudio team."
                 },
                 "simona": {
                     "summary": "Interactive material and product configurators.",
-                    "context": "A series of 3D web configurators co-developed with the Pixistudio team for Simona. The experiences showcase products through interactive choices of colors and materials, including holster and aircraft-seat configurations.",
-                    "contribution": "I worked on UI/UX design and frontend development, building the Nuxt interface, integrating 3D rendering with Sketchfab, and supporting mobile devices.",
-                    "credits": "Created with the Pixistudio team.",
                     "links": {
                         "0": "Live (holster)",
                         "1": "Live (seat)"
@@ -480,13 +286,152 @@
                         "5": "Simona product and material configurator interface — view 6",
                         "6": "Simona product and material configurator interface — view 7",
                         "7": "Simona product and material configurator interface — view 8"
-                    }
+                    },
+                    "context": "A series of 3D web configurators co-developed with the Pixistudio team for Simona. The experiences showcase products through interactive choices of colors and materials, including holster and aircraft-seat configurations.",
+                    "contribution": "I worked on UI/UX design and frontend development, building the Nuxt interface, integrating 3D rendering with Sketchfab, and supporting mobile devices.",
+                    "credits": "Created with the Pixistudio team."
+                },
+                "amb": {
+                    "summary": "A tile-layout configurator for commercial flooring.",
+                    "links": {
+                        "0": "Live (French)",
+                        "1": "Live (English)"
+                    },
+                    "media": {
+                        "0": "American Biltrite flooring configurator interface — video 1",
+                        "1": "American Biltrite flooring configurator interface — view 2",
+                        "2": "American Biltrite flooring configurator interface — view 3",
+                        "3": "American Biltrite flooring configurator interface — view 4",
+                        "4": "American Biltrite flooring configurator interface — view 5",
+                        "5": "American Biltrite flooring configurator interface — view 6",
+                        "6": "American Biltrite flooring configurator interface — view 7"
+                    },
+                    "context": "An interactive web experience co-developed at Pixistudio for American Biltrite. Users can arrange flooring tiles, customize their designs, and sign in to save their configurations.",
+                    "contribution": "I worked on the UI/UX design and frontend development: building the Vue interface, supporting mobile devices, and implementing localization.",
+                    "credits": "Created with the Pixistudio team."
+                },
+                "ecd": {
+                    "summary": "A 3D configurator for customizing restored classic cars.",
+                    "links": {
+                        "0": "Live experience"
+                    },
+                    "media": {
+                        "0": "ECD classic-car configurator interface — video 1",
+                        "1": "ECD classic-car configurator interface — view 2",
+                        "2": "ECD classic-car configurator interface — view 3",
+                        "3": "ECD classic-car configurator interface — view 4",
+                        "4": "ECD classic-car configurator interface — view 5",
+                        "5": "ECD classic-car configurator interface — view 6",
+                        "6": "ECD classic-car configurator interface — view 7"
+                    },
+                    "context": "A 3D configurator co-developed with the Pixistudio team for ECD. Users customize classic cars with different colors and materials. URL-based configurations and a quote summary help carry those choices forward.",
+                    "contribution": "I worked on UI/UX design and frontend development, including the Vue interface and mobile support. ECD’s team created the 3D models.",
+                    "credits": "Created with the Pixistudio team. 3D models by ECD’s team."
+                },
+                "bromont": {
+                    "summary": "A real-time 3D map for exploring Bromont’s ski slopes.",
+                    "links": {
+                        "0": "Live experience"
+                    },
+                    "media": {
+                        "0": "Bromont interactive mountain map — video 1",
+                        "1": "Bromont interactive mountain map — view 2",
+                        "2": "Bromont interactive mountain map — view 3",
+                        "3": "Bromont interactive mountain map — view 4",
+                        "4": "Bromont interactive mountain map — view 5",
+                        "5": "Bromont interactive mountain map — view 6"
+                    },
+                    "context": "An interactive mountain map co-developed with the Pixistudio team for Bromont. Visitors can manipulate the 3D resort map and find information about its slopes and different areas.",
+                    "contribution": "I worked on 3D integration, frontend development, and interface design: assembling the interactive map in Sketchfab and creating a responsive Vue interface for desktop and mobile.",
+                    "credits": "Created with the Pixistudio team."
+                },
+                "cloner": {
+                    "summary": "A personal spaceship study in hard-surface modeling.",
+                    "media": {
+                        "0": "Cloner spaceship model and render — video 1",
+                        "1": "Cloner spaceship model and render — view 2",
+                        "2": "Cloner spaceship model and render — view 3",
+                        "3": "Cloner spaceship model and render — view 4",
+                        "4": "Cloner spaceship model and render — view 5",
+                        "5": "Cloner spaceship model and render — view 6"
+                    },
+                    "context": "Cloner is a personal spaceship design created during the pandemic. It was a way to explore new visual directions and refine my 3D practice, from detailed forms to the final composition.",
+                    "contribution": "I designed, modeled, and rendered the spaceship in Blender, using hard-surface and subdivision modeling and experimenting with composition and lighting."
+                },
+                "cyberblade": {
+                    "summary": "Three tiers of stylized swords, built as real-time game assets.",
+                    "media": {
+                        "0": "Cyberblade sword design and game-asset render — video 1",
+                        "1": "Cyberblade sword design and game-asset render — view 2",
+                        "2": "Cyberblade sword design and game-asset render — view 3",
+                        "3": "Cyberblade sword design and game-asset render — view 4",
+                        "4": "Cyberblade sword design and game-asset render — view 5",
+                        "5": "Cyberblade sword design and game-asset render — view 6",
+                        "6": "Cyberblade sword design and game-asset render — view 7",
+                        "7": "Cyberblade sword design and game-asset render — view 8",
+                        "8": "Cyberblade sword design and game-asset render — view 9"
+                    },
+                    "context": "Cyberblade explores how visual complexity can communicate a hierarchy of power. The sword design evolves through three tiers, with each version developed as an asset for Unreal Engine.",
+                    "contribution": "I designed, modeled, retopologized, and rendered the swords in Blender, then created their textures in Substance Painter for use in Unreal Engine."
+                },
+                "grownshrink": {
+                    "summary": "A puzzle-game prototype built around growing and shrinking.",
+                    "media": {
+                        "0": "GrowNShrink puzzle-game prototype — video 1",
+                        "1": "GrowNShrink puzzle-game prototype — view 2",
+                        "2": "GrowNShrink puzzle-game prototype — view 3",
+                        "3": "GrowNShrink puzzle-game prototype — view 4"
+                    },
+                    "context": "GrowNShrink is a small Unity game prototype. Changing size becomes a way to solve puzzles, providing a playground for testing gameplay ideas.",
+                    "contribution": "I developed the prototype while learning Unity and C#, experimenting with the growing and shrinking mechanic and its puzzle possibilities."
+                },
+                "identity": {
+                    "summary": "Research and short animations about compelling visual effects.",
+                    "media": {
+                        "0": "Identity visual-effects research animation and render — video 1",
+                        "1": "Identity visual-effects research animation and render — video 2",
+                        "2": "Identity visual-effects research animation and render — video 3",
+                        "3": "Identity visual-effects research animation and render — video 4",
+                        "4": "Identity visual-effects research animation and render — view 5",
+                        "5": "Identity visual-effects research animation and render — view 6",
+                        "6": "Identity visual-effects research animation and render — view 7",
+                        "7": "Identity visual-effects research animation and render — view 8",
+                        "8": "Identity visual-effects research animation and render — view 9"
+                    },
+                    "context": "Identity asks what makes a digital visual effect compelling in narrative cinema. The research focuses on three ideas: subtlety, immersion, and cognitive dissonance, illustrated through three short animations.",
+                    "contribution": "I developed the research and created the accompanying animations in Blender and Houdini, using each to explore one of the three themes."
+                },
+                "living-typo": {
+                    "summary": "A generative experiment in how a visual language might evolve.",
+                    "links": {
+                        "0": "Demo",
+                        "1": "GitHub"
+                    },
+                    "media": {
+                        "0": "Living Typo generative typography experiment — video 1",
+                        "1": "Living Typo generative typography experiment — view 2",
+                        "2": "Living Typo generative typography experiment — view 3",
+                        "3": "Living Typo generative typography experiment — view 4",
+                        "4": "Living Typo generative typography experiment — view 5"
+                    },
+                    "context": "Living Typo explores the relationship between language and generative art. Simple behaviors and rules create an organic language-development process, offering a glimpse of an evolving artificial language.",
+                    "contribution": "I programmed the generative experiment. The repository documents more of the thinking and process behind the project."
+                },
+                "monologue": {
+                    "summary": "A Blender animation inspired by the Tears in the Rain monologue.",
+                    "media": {
+                        "0": "Monologue animated head study and render — video 1",
+                        "1": "Monologue animated head study and render — video 2",
+                        "2": "Monologue animated head study and render — view 3",
+                        "3": "Monologue animated head study and render — view 4",
+                        "4": "Monologue animated head study and render — view 5"
+                    },
+                    "context": "Monologue is an animated interpretation of Rutger Hauer’s Tears in the Rain monologue from Blade Runner. The original head design comes from Roman Semenenko’s collection.",
+                    "contribution": "I created the sculpt, retopology, textures, animation, and final render in Blender, working from the credited head design.",
+                    "credits": "Original head design: Roman Semenenko. Monologue performed by Rutger Hauer in Blade Runner."
                 },
                 "tile-map-generator": {
                     "summary": "A procedural generator for tile-based game maps.",
-                    "context": "Tile Map Generator creates procedural layouts for tile-based games. The algorithm connects a start and an end position while keeping the number of tiles within a specified range, for dungeon layouts and other environments.",
-                    "contribution": "I wrote the generator in JavaScript, keeping the algorithm compact and straightforward to adapt to C++ or C#.",
-                    "credits": "",
                     "links": {
                         "0": "Demo"
                     },
@@ -497,21 +442,40 @@
                         "3": "Tile Map Generator procedural map output — view 4",
                         "4": "Tile Map Generator procedural map output — view 5",
                         "5": "Tile Map Generator procedural map output — view 6"
-                    }
+                    },
+                    "context": "Tile Map Generator creates procedural layouts for tile-based games. The algorithm connects a start and an end position while keeping the number of tiles within a specified range, for dungeon layouts and other environments.",
+                    "contribution": "I wrote the generator in JavaScript, keeping the algorithm compact and straightforward to adapt to C++ or C#."
                 },
                 "unstable": {
                     "summary": "A fast-moving, one-on-one fighting-game prototype.",
-                    "context": "Unstable is a school game project with procedural levels, sound, multiplayer inputs, and high-mobility gameplay inspired by games such as Super Smash Bros.",
-                    "contribution": "I developed the fighting-game prototype, exploring procedural level creation and responsive multiplayer gameplay.",
-                    "credits": "",
-                    "links": {},
                     "media": {
                         "0": "Unstable multiplayer fighting-game prototype — video 1",
                         "1": "Unstable multiplayer fighting-game prototype — view 2",
                         "2": "Unstable multiplayer fighting-game prototype — view 3",
                         "3": "Unstable multiplayer fighting-game prototype — view 4",
                         "4": "Unstable multiplayer fighting-game prototype — view 5"
-                    }
+                    },
+                    "context": "Unstable is a school game project with procedural levels, sound, multiplayer inputs, and high-mobility gameplay inspired by games such as Super Smash Bros.",
+                    "contribution": "I developed the fighting-game prototype, exploring procedural level creation and responsive multiplayer gameplay."
+                },
+                "amie": {
+                    "summary": "An interactive artwork that turns outfit colors into abstract environments.",
+                    "media": {
+                        "0": "Abstract 3D environment generated by Amie — video 1",
+                        "1": "Abstract 3D environment generated by Amie — view 2",
+                        "2": "Abstract 3D environment generated by Amie — view 3",
+                        "3": "Abstract 3D environment generated by Amie — view 4",
+                        "4": "Abstract 3D environment generated by Amie — view 5",
+                        "5": "Abstract 3D environment generated by Amie — view 6",
+                        "6": "Abstract 3D environment generated by Amie — view 7",
+                        "7": "Abstract 3D environment generated by Amie — view 8",
+                        "8": "Abstract 3D environment generated by Amie — view 9",
+                        "9": "Abstract 3D environment generated by Amie — view 10",
+                        "10": "Abstract 3D environment generated by Amie — view 11",
+                        "11": "Abstract 3D environment generated by Amie — view 12"
+                    },
+                    "context": "Amie generates a real-time 3D environment from a visitor’s visual appearance. A custom C++ video tool identifies the colors of their outfit and their relative prominence, giving each person a different result in Unreal Engine.",
+                    "contribution": "I developed the interactive artwork, combining 3D environments in Unreal Engine with the custom C++ color-analysis tool. The project was presented at my Cégep’s final exhibition."
                 }
             }
         },
@@ -524,6 +488,20 @@
             "failedDescription": "The page could not be loaded. Please try again."
         }
     },
+    "components": {
+        "media": {
+            "play": "Play",
+            "pause": "Pause video",
+            "playVideo": "Play video",
+            "hint": "Play / pause video",
+            "unavailable": "This media could not be loaded.",
+            "retry": "Retry"
+        },
+        "scroll": {
+            "down": "Scroll down",
+            "up": "Scroll to top"
+        }
+    },
     "role": {
         "frontend": "Frontend Development",
         "uiux": "UI/UX Design",
@@ -532,22 +510,22 @@
     },
     "tool": {
         "blender": "Blender",
+        "blueprint": "Blueprint",
         "cpp": "C++",
         "cppunreal": "C++ (Unreal Engine)",
+        "csharp": "C#",
+        "gdevelop": "GDevelop",
         "houdini": "Houdini",
         "javascript": "JavaScript",
+        "levelcreation": "Level Creation",
         "nuxt": "Nuxt",
-        "gdevelop": "GDevelop",
-        "unity": "Unity",
-        "csharp": "C#",
-        "vue": "Vue",
-        "sketchfab": "Sketchfab",
         "p5js": "P5.js",
+        "sketchfab": "Sketchfab",
         "substancepainter": "Substance Painter",
         "threejs": "Three.js",
         "typescript": "TypeScript",
+        "unity": "Unity",
         "unrealengine": "Unreal Engine",
-        "levelcreation": "Level Creation",
-        "blueprint": "Blueprint"
+        "vue": "Vue"
     }
 }

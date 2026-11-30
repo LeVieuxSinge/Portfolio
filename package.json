@@ -3,6 +3,9 @@
     "version": "3.0.0",
     "private": true,
     "type": "module",
+    "imports": {
+        "#shared/*": "./shared/*.ts"
+    },
     "scripts": {
         "build": "nuxt build",
         "dev": "nuxt dev --host 127.0.0.1",

@@ -1,7 +1,7 @@
 <!-- Own collection selection in the URL while leaving list animation and previews to the shared list. -->
 <script setup lang="ts">
 import { projects } from "#shared/data/projects";
-import { browseArchive } from "#shared/utils/catalog";
+import { browseArchive } from "~/utils/archive";
 
 const { t } = useI18n();
 const { state, query, update } = useArchiveState();
@@ -52,7 +52,7 @@ usePageSeo(() => t("pages.archive.title"), () => t("pages.archive.note"));
         >
             {{ t('pages.archive.empty') }}
         </p>
-        <div class="mt-[60px] md:mt-[110px]">
+        <div class="mt-15 md:mt-27.5">
             <SiteFooter />
         </div>
         <ScrollControl />

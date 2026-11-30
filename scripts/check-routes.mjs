@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { contentRoutes } from "../shared/data/projects.ts";
-import { archiveReel } from "../shared/data/reel.ts";
+import { archiveReel } from "../app/data/reel.ts";
 import { startStaticServer } from "./serve-static.mjs";
 
 // Port zero avoids a fixed-port conflict; both servers close in finally blocks even when an assertion fails.
