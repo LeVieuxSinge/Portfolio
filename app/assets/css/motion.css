@@ -64,23 +64,12 @@ main#main {
 .entry-counter:not([data-owned]) {
     animation: entry-progress-start 2s linear both;
 }
-.loading-background {
-    animation: overlay-background-in 360ms ease-out both;
-}
 @keyframes entry-progress-start {
     from {
         --entry-count: 0;
     }
     to {
         --entry-count: 99;
-    }
-}
-@keyframes overlay-background-in {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
     }
 }
 

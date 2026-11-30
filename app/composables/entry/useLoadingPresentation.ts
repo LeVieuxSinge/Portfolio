@@ -51,7 +51,6 @@ export function useLoadingPresentation(elements: {
 
         const background = elements.panel.value.querySelector<HTMLElement>("[data-loading-background]")!;
 
-        background.style.animation = "none";
         if (await effects.run(background, { opacity: [1, 0], duration: motionDurations.overlayExit, ease: "inOut(3)" })) finish();
     });
 

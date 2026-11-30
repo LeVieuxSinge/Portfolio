@@ -17,7 +17,7 @@ const { progress, owned, history } = useLoadingPresentation({ panel, number, for
         data-entry-loader
     >
         <div
-            class="loading-background absolute inset-0 bg-paper"
+            class="absolute inset-0 bg-paper"
             data-loading-background
         />
         <div

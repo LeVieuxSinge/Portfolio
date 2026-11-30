@@ -32,6 +32,7 @@ onMounted(() => complete("shell"));
             :inert="contentBlocked || undefined"
             class="fixed top-2 left-2 z-90 -translate-y-24 bg-ink px-4 py-3 text-paper focus:translate-y-0"
         >{{ t('layouts.skipToContent') }}</a>
+        <LoadingView v-if="isLoading" />
         <SiteHeader :blocked="entryPending || pageCovered || reelOpen" />
         <div
             :inert="contentBlocked || undefined"
@@ -52,6 +53,5 @@ onMounted(() => complete("shell"));
             <AnimatedNoise />
             <CustomCursor v-if="isFinePointer && reduced !== 'reduce' && !reelOpen" />
         </ClientOnly>
-        <LoadingView v-if="isLoading" />
     </TooltipProvider>
 </template>
